@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "placeholder-grid": {
+      "type": "goop-product-grid",
+      "blocks": {
+        "c1": { "type": "product", "settings": { "image": "p-serum.jpg", "vendor": "goop beauty", "title": "Vitamin C Glow Serum", "price": "$98", "compare_at": "$120", "badge": "new" } },
+        "c2": { "type": "product", "settings": { "image": "p-cream.jpg", "vendor": "goop beauty", "title": "Overnight Restore Cream", "price": "$72" } },
+        "c3": { "type": "product", "settings": { "image": "p-oil.jpg", "vendor": "goop beauty", "title": "Nourishing Facial Oil", "price": "$58", "badge": "new" } },
+        "c4": { "type": "product", "settings": { "image": "p-perfume.jpg", "vendor": "goop beauty", "title": "Eau de Parfum", "price": "$135" } },
+        "c5": { "type": "product", "settings": { "image": "p-sweater.jpg", "vendor": "gwyn", "title": "The Knit Sweater", "price": "$325" } },
+        "c6": { "type": "product", "settings": { "image": "p-trouser.jpg", "vendor": "gwyn", "title": "Wide-Leg Trouser", "price": "$295" } },
+        "c7": { "type": "product", "settings": { "image": "p-tote.jpg", "vendor": "gwyn", "title": "Structured Leather Tote", "price": "$495" } },
+        "c8": { "type": "product", "settings": { "image": "p-candle.jpg", "vendor": "goop home", "title": "Signature Scented Candle", "price": "$72" } },
+        "c9": { "type": "product", "settings": { "image": "p-multivitamin.jpg", "vendor": "goop wellness", "title": "The Daily Multivitamin", "price": "$55", "badge": "bestseller" } },
+        "c10": { "type": "product", "settings": { "image": "p-adaptogen.jpg", "vendor": "goop wellness", "title": "Calm Adaptogen Powder", "price": "$60" } },
+        "c11": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "goop home", "title": "Ceramic Diffuser", "price": "$88" } },
+        "c12": { "type": "product", "settings": { "image": "p-blanket.jpg", "vendor": "goop home", "title": "Washed Linen Throw", "price": "$165" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12"],
+      "settings": {
+        "title": "",
+        "link_label": "",
+        "columns": 4,
+        "color_scheme": "scheme-1",
+        "padding_top": 24,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": ["banner", "placeholder-grid"]
+}

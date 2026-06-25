@@ -1,0 +1,111 @@
+{%- comment -%} goop clone — custom mega-menu nav (placeholder categories, CSS-driven) {%- endcomment -%}
+{%- style -%}
+  .goop-nav { position: relative; background: #fff; border-bottom: 1px solid var(--goop-line, #e5e5e5); z-index: 5; }
+  .goop-nav__bar { display: flex; justify-content: center; gap: clamp(1.6rem, 3vw, 4rem); max-width: var(--page-width, 1400px); margin: 0 auto; padding: 1.1rem 2rem; list-style: none; }
+  .goop-nav__item { position: static; }
+  .goop-nav__link { display: inline-flex; align-items: center; min-height: 3.2rem; font-family: var(--goop-sans, Inter), sans-serif; text-transform: lowercase; letter-spacing: 0.04em; font-size: 1.4rem; color: var(--goop-ink, #171717); cursor: pointer; background: none; border: 0; }
+  .goop-nav__link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .goop-nav__item--sale .goop-nav__link { color: #dc2626; }
+
+  /* Panel */
+  .goop-nav__panel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 1px solid var(--goop-line, #e5e5e5); box-shadow: 0 10px 40px rgba(0,0,0,.08); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .24s ease, transform .24s ease, visibility .24s; }
+  .goop-nav__item:hover .goop-nav__panel,
+  .goop-nav__item:focus-within .goop-nav__panel { opacity: 1; visibility: visible; transform: translateY(0); }
+  .goop-nav__panel-inner { display: grid; grid-template-columns: repeat(4, 1fr) 1.4fr; gap: 3rem; max-width: var(--page-width, 1400px); margin: 0 auto; padding: 4rem 2rem; }
+  .goop-nav__col-title { font-family: var(--goop-sans, Inter), sans-serif; text-transform: lowercase; letter-spacing: 0.12em; font-size: 1.1rem; font-weight: 600; color: var(--goop-ink, #171717); margin: 0 0 1.4rem; }
+  .goop-nav__sublist { list-style: none; margin: 0; padding: 0; }
+  .goop-nav__sublist li { margin-bottom: 1rem; }
+  .goop-nav__sublist a { font-family: var(--goop-sans, Inter), sans-serif; font-size: 1.35rem; color: #525252; text-transform: lowercase; }
+  .goop-nav__sublist a:hover { color: var(--goop-ink, #171717); text-decoration: underline; text-underline-offset: 3px; }
+  .goop-nav__featured { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+  .goop-nav__tile { display: block; }
+  .goop-nav__tile-img { aspect-ratio: 3/4; overflow: hidden; background: var(--goop-card-bg, #faf9f7); }
+  .goop-nav__tile-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .goop-nav__tile:hover .goop-nav__tile-img img { transform: scale(1.04); }
+  .goop-nav__tile-cap { font-family: var(--goop-display, Georgia), serif; font-style: italic; text-transform: lowercase; font-size: 1.5rem; color: var(--goop-ink, #171717); margin-top: 1rem; display: block; }
+
+  /* Mobile: hide mega panels, horizontal scroll of links */
+  @media (max-width: 989px) {
+    .goop-nav__bar { justify-content: flex-start; overflow-x: auto; gap: 2rem; -ms-overflow-style: none; scrollbar-width: none; }
+    .goop-nav__bar::-webkit-scrollbar { display: none; }
+    .goop-nav__panel { display: none; }
+    .goop-nav__link { white-space: nowrap; }
+  }
+{%- endstyle -%}
+
+<nav class="goop-nav" aria-label="Primary">
+  <ul class="goop-nav__bar">
+    <li class="goop-nav__item">
+      <a class="goop-nav__link" href="{{ section.settings.shop_link | default: '/collections/all' }}" aria-haspopup="true">shop</a>
+      <div class="goop-nav__panel">
+        <div class="goop-nav__panel-inner">
+          <div>
+            <p class="goop-nav__col-title">clothing</p>
+            <ul class="goop-nav__sublist">
+              <li><a href="/collections/all">new arrivals</a></li>
+              <li><a href="/collections/all">dresses</a></li>
+              <li><a href="/collections/all">tops &amp; tees</a></li>
+              <li><a href="/collections/all">sweaters</a></li>
+              <li><a href="/collections/all">pants &amp; denim</a></li>
+              <li><a href="/collections/all">jackets &amp; coats</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="goop-nav__col-title">accessories</p>
+            <ul class="goop-nav__sublist">
+              <li><a href="/collections/all">bags</a></li>
+              <li><a href="/collections/all">shoes</a></li>
+              <li><a href="/collections/all">jewelry</a></li>
+              <li><a href="/collections/all">sunglasses</a></li>
+              <li><a href="/collections/all">scarves</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="goop-nav__col-title">beauty</p>
+            <ul class="goop-nav__sublist">
+              <li><a href="/collections/all">skin care</a></li>
+              <li><a href="/collections/all">makeup</a></li>
+              <li><a href="/collections/all">hair care</a></li>
+              <li><a href="/collections/all">bath &amp; body</a></li>
+              <li><a href="/collections/all">fragrance</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="goop-nav__col-title">wellness &amp; home</p>
+            <ul class="goop-nav__sublist">
+              <li><a href="/collections/all">supplements</a></li>
+              <li><a href="/collections/all">candles</a></li>
+              <li><a href="/collections/all">kitchen</a></li>
+              <li><a href="/collections/all">bath</a></li>
+              <li><a href="/collections/all">books</a></li>
+            </ul>
+          </div>
+          <div class="goop-nav__featured">
+            <a class="goop-nav__tile" href="/collections/all">
+              <span class="goop-nav__tile-img"><img src="{{ 'goop-cat-beauty-v3.jpg' | asset_url }}" alt="shop beauty" loading="lazy"></span>
+              <span class="goop-nav__tile-cap">the skin care shop</span>
+            </a>
+            <a class="goop-nav__tile" href="/collections/all">
+              <span class="goop-nav__tile-img"><img src="{{ 'goop-cat-gwyn-v3.jpg' | asset_url }}" alt="shop gwyn" loading="lazy"></span>
+              <span class="goop-nav__tile-cap">the gwyn edit</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="goop-nav__item"><a class="goop-nav__link" href="/collections/all">goop beauty</a></li>
+    <li class="goop-nav__item"><a class="goop-nav__link" href="/collections/all">gwyn</a></li>
+    <li class="goop-nav__item goop-nav__item--sale"><a class="goop-nav__link" href="/collections/all">sale</a></li>
+    <li class="goop-nav__item"><a class="goop-nav__link" href="/blogs/news">read</a></li>
+  </ul>
+</nav>
+
+{% schema %}
+{
+  "name": "Goop mega nav",
+  "settings": [
+    { "type": "url", "id": "shop_link", "label": "Shop link" }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

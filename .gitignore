@@ -1,0 +1,12 @@
+# Large reference media (kept on disk, not versioned)
+reference/*.mp4
+reference/*.mov
+reference/frames/
+reference/frames_home/
+reference/frames_pdp/
+
+# Dependencies / noise
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

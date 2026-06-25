@@ -1,0 +1,277 @@
+{
+  "sections": {
+    "hero": {
+      "type": "image-banner",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "the print shop",
+            "text_style": "subtitle"
+          }
+        },
+        "caption": {
+          "type": "heading",
+          "settings": {
+            "heading": "summer's best stripes, from marinières to prep-school cool.",
+            "heading_size": "h0"
+          }
+        },
+        "button": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "shop now",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": true,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": ["text", "caption", "button"],
+      "settings": {
+        "image_overlay_opacity": 10,
+        "image_height": "large",
+        "desktop_content_position": "bottom-center",
+        "show_text_box": false,
+        "image_behavior": "none",
+        "desktop_content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": true,
+        "show_text_below": false
+      }
+    },
+    "new_arrivals": {
+      "type": "goop-product-grid",
+      "blocks": {
+        "n1": { "type": "product", "settings": { "image": "p-serum.jpg", "vendor": "goop beauty", "title": "Vitamin C Glow Serum", "price": "$98", "compare_at": "$120", "badge": "new" } },
+        "n2": { "type": "product", "settings": { "image": "p-cream.jpg", "vendor": "goop beauty", "title": "Overnight Restore Cream", "price": "$72" } },
+        "n3": { "type": "product", "settings": { "image": "p-oil.jpg", "vendor": "goop beauty", "title": "Nourishing Facial Oil", "price": "$58", "badge": "new" } },
+        "n4": { "type": "product", "settings": { "image": "p-perfume.jpg", "vendor": "goop beauty", "title": "Eau de Parfum", "price": "$135" } },
+        "n5": { "type": "product", "settings": { "image": "p-sweater.jpg", "vendor": "gwyn", "title": "The Knit Sweater", "price": "$325" } },
+        "n6": { "type": "product", "settings": { "image": "p-trouser.jpg", "vendor": "gwyn", "title": "Wide-Leg Trouser", "price": "$295" } },
+        "n7": { "type": "product", "settings": { "image": "p-tote.jpg", "vendor": "gwyn", "title": "Structured Leather Tote", "price": "$495" } },
+        "n8": { "type": "product", "settings": { "image": "p-candle.jpg", "vendor": "goop home", "title": "Signature Scented Candle", "price": "$72" } }
+      },
+      "block_order": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"],
+      "settings": {
+        "title": "new arrivals",
+        "link_label": "shop now",
+        "link": "shopify://collections/all",
+        "columns": 4,
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "categories": {
+      "type": "multicolumn",
+      "blocks": {
+        "c1": {
+          "type": "column",
+          "settings": {
+            "title": "gwyn",
+            "text": "<p>explore the spring collection.</p>",
+            "link_label": "shop now",
+            "link": "shopify://collections/all"
+          }
+        },
+        "c2": {
+          "type": "column",
+          "settings": {
+            "title": "goop beauty",
+            "text": "<p>we set the bar in clean beauty.</p>",
+            "link_label": "shop now",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["c1", "c2"],
+      "settings": {
+        "title": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "portrait",
+        "columns_desktop": 2,
+        "column_alignment": "center",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 24,
+        "padding_bottom": 48
+      }
+    },
+    "the_edit": {
+      "type": "multicolumn",
+      "blocks": {
+        "e1": {
+          "type": "column",
+          "settings": {
+            "title": "the skin care shop",
+            "text": "<p>potent clinical creams, serums, and more for transformative results.</p>",
+            "link_label": "shop now",
+            "link": "shopify://collections/all"
+          }
+        },
+        "e2": {
+          "type": "column",
+          "settings": {
+            "title": "style",
+            "text": "<p>5 ways to refresh your warm-weather wardrobe.</p>",
+            "link_label": "read now",
+            "link": "shopify://collections/all"
+          }
+        },
+        "e3": {
+          "type": "column",
+          "settings": {
+            "title": "wellness",
+            "text": "<p>can a hotel make wellness feel less complicated?</p>",
+            "link_label": "read now",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": ["e1", "e2", "e3"],
+      "settings": {
+        "title": "from our editors",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 48
+      }
+    },
+    "bestsellers": {
+      "type": "goop-product-grid",
+      "blocks": {
+        "b1": { "type": "product", "settings": { "image": "p-multivitamin.jpg", "vendor": "goop wellness", "title": "The Daily Multivitamin", "price": "$55", "badge": "bestseller" } },
+        "b2": { "type": "product", "settings": { "image": "p-sleep.jpg", "vendor": "goop wellness", "title": "Deep Sleep Support", "price": "$45" } },
+        "b3": { "type": "product", "settings": { "image": "p-adaptogen.jpg", "vendor": "goop wellness", "title": "Calm Adaptogen Powder", "price": "$60" } },
+        "b4": { "type": "product", "settings": { "image": "p-lipbalm.jpg", "vendor": "goop beauty", "title": "Hydrating Lip Balm", "price": "$28" } },
+        "b5": { "type": "product", "settings": { "image": "p-mask.jpg", "vendor": "goop", "title": "Pure Silk Sleep Mask", "price": "$38" } },
+        "b6": { "type": "product", "settings": { "image": "p-bathsoak.jpg", "vendor": "goop wellness", "title": "Mineral Bath Soak", "price": "$42", "compare_at": "$52" } },
+        "b7": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "goop home", "title": "Ceramic Diffuser", "price": "$88" } },
+        "b8": { "type": "product", "settings": { "image": "p-blanket.jpg", "vendor": "goop home", "title": "Washed Linen Throw", "price": "$165" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+      "settings": {
+        "title": "the bestsellers edit",
+        "link_label": "shop all",
+        "link": "shopify://collections/all",
+        "columns": 4,
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "podcast": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "the goop podcast",
+            "heading_size": "h1"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>conversations on wellness, beauty, relationships, and the things we're curious about.</p>",
+            "text_style": "body"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "listen now",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": ["heading", "text", "button"],
+      "settings": {
+        "height": "large",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "color_scheme": "scheme-2",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "valueprops": {
+      "type": "goop-value-props",
+      "blocks": {
+        "v1": { "type": "item", "settings": { "title": "free shipping", "text": "on all orders over $50" } },
+        "v2": { "type": "item", "settings": { "title": "easy returns", "text": "30 days, no questions asked" } },
+        "v3": { "type": "item", "settings": { "title": "secure checkout", "text": "encrypted & protected" } },
+        "v4": { "type": "item", "settings": { "title": "clean & tested", "text": "we vet every ingredient" } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4"],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_top_border": true,
+        "show_bottom_border": true,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "join the goop list"
+          }
+        },
+        "paragraph": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>subscribe and get 10% off your first order, plus early access to new arrivals and wellness edits.</p>"
+          }
+        },
+        "email": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": ["heading", "paragraph", "email"],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "valueprops",
+    "new_arrivals",
+    "categories",
+    "the_edit",
+    "bestsellers",
+    "podcast",
+    "newsletter"
+  ]
+}

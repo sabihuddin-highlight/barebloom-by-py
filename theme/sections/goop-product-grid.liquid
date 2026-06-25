@@ -1,0 +1,88 @@
+{%- comment -%} goop clone — placeholder product grid (demo cards, stock photos) {%- endcomment -%}
+{%- style -%}
+  #gpg-{{ section.id }} { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+  #gpg-{{ section.id }} .gpg-wrap { max-width: var(--page-width, 1400px); margin: 0 auto; padding-inline: 2rem; }
+  #gpg-{{ section.id }} .gpg-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2.4rem; gap: 2rem; }
+  #gpg-{{ section.id }} .gpg-title { font-family: var(--goop-display), Georgia, serif; font-style: italic; font-weight: 300; text-transform: lowercase; font-size: clamp(2.4rem, 3vw, 3.4rem); margin: 0; line-height: 1.1; }
+  #gpg-{{ section.id }} .gpg-link { font-family: var(--goop-sans), Inter, sans-serif; text-transform: lowercase; letter-spacing: 0.04em; font-size: 1.35rem; font-style: italic; color: var(--goop-ink, #171717); white-space: nowrap; }
+  #gpg-{{ section.id }} .gpg-grid { display: grid; grid-template-columns: repeat({{ section.settings.columns }}, 1fr); gap: 2.4rem 2rem; }
+  #gpg-{{ section.id }} .gpg-card { text-align: center; }
+  #gpg-{{ section.id }} .gpg-media { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--goop-card-bg, #faf9f7); display: block; }
+  #gpg-{{ section.id }} .gpg-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  #gpg-{{ section.id }} .gpg-card:hover .gpg-media img { transform: scale(1.03); }
+  #gpg-{{ section.id }} .gpg-quick { position: absolute; left: 8px; right: 8px; bottom: 12px; opacity: 0; transition: opacity .24s ease; }
+  #gpg-{{ section.id }} .gpg-card:hover .gpg-quick { opacity: 1; }
+  #gpg-{{ section.id }} .gpg-quick span { display: block; text-align: center; font-family: var(--goop-sans), Inter, sans-serif; text-transform: lowercase; letter-spacing: .04em; font-size: 1.2rem; padding: 9px; border-radius: 100px; background: rgba(255,255,255,.6); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: #171717; }
+  #gpg-{{ section.id }} .gpg-badge { position: absolute; top: 10px; left: 10px; background: #fff; color: #171717; font-family: var(--goop-sans), Inter, sans-serif; text-transform: lowercase; letter-spacing: .08em; font-size: 1rem; padding: 3px 12px; border-radius: 100px; }
+  #gpg-{{ section.id }} .gpg-vendor { font-family: var(--goop-sans), Inter, sans-serif; text-transform: lowercase; letter-spacing: .05em; font-size: 1.1rem; font-weight: 500; color: #525252; margin: 1.3rem 0 .4rem; }
+  #gpg-{{ section.id }} .gpg-name { font-family: var(--goop-sans), Inter, sans-serif; font-size: 1.4rem; color: #171717; margin: 0 0 .4rem; }
+  #gpg-{{ section.id }} .gpg-price { font-family: var(--goop-sans), Inter, sans-serif; font-size: 1.3rem; color: #404040; }
+  #gpg-{{ section.id }} .gpg-price .was { color: #a3a3a3; text-decoration: line-through; margin-right: .6rem; }
+  #gpg-{{ section.id }} .gpg-price .now-sale { color: #dc2626; }
+  @media (max-width: 749px) { #gpg-{{ section.id }} .gpg-grid { grid-template-columns: repeat(2, 1fr); gap: 1.6rem 1.2rem; } }
+{%- endstyle -%}
+
+<div id="gpg-{{ section.id }}" class="color-{{ section.settings.color_scheme }} gradient">
+  <div class="gpg-wrap">
+    <div class="gpg-head">
+      {%- if section.settings.title != blank -%}<h2 class="gpg-title">{{ section.settings.title }}</h2>{%- endif -%}
+      {%- if section.settings.link_label != blank -%}<a href="{{ section.settings.link | default: '/collections/all' }}" class="gpg-link">{{ section.settings.link_label }}</a>{%- endif -%}
+    </div>
+    <div class="gpg-grid">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: '/collections/all' }}" class="gpg-card" {{ block.shopify_attributes }}>
+          <span class="gpg-media">
+            {%- if block.settings.badge != blank -%}<span class="gpg-badge">{{ block.settings.badge }}</span>{%- endif -%}
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | asset_url }}" alt="{{ block.settings.title | escape }}" loading="lazy" width="900" height="1200">
+            {%- endif -%}
+            <span class="gpg-quick"><span>quickshop</span></span>
+          </span>
+          {%- if block.settings.vendor != blank -%}<p class="gpg-vendor">{{ block.settings.vendor }}</p>{%- endif -%}
+          <p class="gpg-name">{{ block.settings.title }}</p>
+          <p class="gpg-price">
+            {%- if block.settings.compare_at != blank -%}
+              <span class="was">{{ block.settings.compare_at }}</span><span class="now-sale">{{ block.settings.price }}</span>
+            {%- else -%}
+              {{ block.settings.price }}
+            {%- endif -%}
+          </p>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Placeholder products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "new arrivals" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "shop now" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "range", "id": "columns", "min": 2, "max": 5, "step": 1, "label": "Columns", "default": 4 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "text", "id": "image", "label": "Image asset filename", "info": "e.g. p-serum.jpg (must exist in assets/)" },
+        { "type": "text", "id": "vendor", "label": "Brand", "default": "goop beauty" },
+        { "type": "text", "id": "title", "label": "Product name", "default": "Product name" },
+        { "type": "text", "id": "price", "label": "Price", "default": "$00" },
+        { "type": "text", "id": "compare_at", "label": "Compare-at price (optional)" },
+        { "type": "text", "id": "badge", "label": "Badge (optional)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Placeholder products" }]
+}
+{% endschema %}

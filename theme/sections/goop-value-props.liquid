@@ -1,0 +1,89 @@
+{%- comment -%} goop clone — value proposition / trust bar (CRO) {%- endcomment -%}
+{%- style -%}
+  #goop-vp-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  .goop-vp__grid {
+    display: grid;
+    grid-template-columns: repeat({{ section.blocks.size }}, 1fr);
+    gap: 2rem;
+    max-width: var(--page-width, 1400px);
+    margin: 0 auto;
+    padding-inline: 2rem;
+  }
+  .goop-vp__item { text-align: center; padding: 0 1.2rem; }
+  .goop-vp__title {
+    font-family: var(--goop-sans), 'Inter', sans-serif;
+    text-transform: lowercase;
+    letter-spacing: 0.12em;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0 0 0.6rem;
+  }
+  .goop-vp__text {
+    font-family: var(--goop-sans), 'Inter', sans-serif;
+    font-size: 1.3rem;
+    color: #737373;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .goop-vp__divider { border: 0; border-top: 1px solid var(--goop-line, #e5e5e5); }
+  @media (max-width: 749px) {
+    .goop-vp__grid { grid-template-columns: repeat(2, 1fr); gap: 2.4rem 1rem; }
+  }
+{%- endstyle -%}
+
+<div id="goop-vp-{{ section.id }}" class="color-{{ section.settings.color_scheme }} gradient">
+  {%- if section.settings.show_top_border -%}<hr class="goop-vp__divider">{%- endif -%}
+  <div class="goop-vp__grid">
+    {%- for block in section.blocks -%}
+      <div class="goop-vp__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.title != blank -%}
+          <p class="goop-vp__title">{{ block.settings.title }}</p>
+        {%- endif -%}
+        {%- if block.settings.text != blank -%}
+          <p class="goop-vp__text">{{ block.settings.text }}</p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.show_bottom_border -%}<hr class="goop-vp__divider">{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Value props bar",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" },
+    { "type": "checkbox", "id": "show_top_border", "label": "Top border", "default": true },
+    { "type": "checkbox", "id": "show_bottom_border", "label": "Bottom border", "default": true },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 36 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Value prop",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "free shipping" },
+        { "type": "text", "id": "text", "label": "Text", "default": "on all orders over $50" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Value props bar",
+      "blocks": [
+        { "type": "item", "settings": { "title": "free shipping", "text": "on all orders over $50" } },
+        { "type": "item", "settings": { "title": "easy returns", "text": "30 days, no questions asked" } },
+        { "type": "item", "settings": { "title": "secure checkout", "text": "encrypted & protected" } },
+        { "type": "item", "settings": { "title": "clean & tested", "text": "we vet every ingredient" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

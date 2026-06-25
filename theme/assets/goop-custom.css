@@ -1,0 +1,843 @@
+/* ============================================================
+   goop-style clone — editorial serif system over Dawn
+   Matched from reference walkthrough.
+   Wordmark/display: Playfair Display · UI & body: Newsreader
+   ============================================================ */
+
+:root {
+  /* Brief typography: Cormorant Garamond (headlines) + Inter (everything else) */
+  --goop-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --goop-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; /* legacy alias → Inter for UI/body */
+  --goop-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  /* Brief colors */
+  --goop-ink: #171717;
+  --goop-muted: #737373;
+  --goop-white: #ffffff;
+  --goop-cream: #faf9f7;
+  --goop-card-bg: #faf9f7;   /* cream behind product images */
+  --goop-sale: #dc2626;
+  --goop-line: #e5e5e5;
+}
+
+/* ---- Base: serif everywhere, white page ---- */
+body {
+  font-family: var(--goop-serif);
+  color: var(--goop-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4,
+.title, .banner__heading,
+.rich-text__heading, .collection__title,
+.title-wrapper-with-link .title {
+  font-family: var(--goop-display) !important;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+/* Brief: hero + section headlines are italic + lowercase */
+.banner__heading,
+.title-wrapper-with-link .title,
+.rich-text__heading,
+.collection .title,
+.newsletter__wrapper .h1,
+.image-with-text__heading,
+.multicolumn .title {
+  font-style: italic;
+  text-transform: lowercase;
+  font-weight: 300;
+}
+
+/* ============================================================
+   HEADER  — lowercase serif nav, logo left, utilities right
+   ============================================================ */
+.header {
+  padding-top: 1.6rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--goop-line);
+  background: var(--goop-white);
+}
+
+/* Wordmark "goop" */
+.header__heading-link .h2,
+.header__heading-logo {
+  font-family: var(--goop-display) !important;
+  text-transform: lowercase;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-size: 3.4rem;
+  color: var(--goop-ink);
+}
+
+/* Nav links — lowercase serif, quiet */
+.header__menu-item,
+.header__menu-item .h5,
+.header__active-menu-item,
+.list-menu__item--link,
+.mega-menu__link,
+.header__icon span,
+.header__icon--cart,
+.header__icons .header__icon {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase !important;
+  letter-spacing: 0.01em;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--goop-ink);
+}
+.header__menu-item:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Utilities (search / account / bag) shown as text-ish, lowercase */
+.header__icons .header__icon .icon {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+/* Cart SVG uses a 40x40 viewBox with internal padding, so it renders
+   smaller than the 18x19 search/account icons — scale it up to match.
+   Needs !important to beat the .header__icons .header__icon .icon rule above. */
+.header__icons .header__icon--cart .icon,
+.header__icon--cart .svg-wrapper svg {
+  width: 2.9rem !important;
+  height: 2.9rem !important;
+}
+.header__icon--cart { align-items: center; }
+
+/* ============================================================
+   BUTTONS — squared black, lowercase serif
+   ============================================================ */
+.button,
+.shopify-payment-button__button--unbranded,
+.product-form__submit,
+.cart__checkout-button {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  font-size: 1.45rem;
+  font-weight: 400;
+  border-radius: 100px;
+  min-height: 4.4rem;
+}
+.button:not(.button--primary) { background: #fff; }
+
+/* Pill-style secondary controls (filter + sort, category chips) */
+.facets__summary,
+.facets__disclosure .facets__display,
+.button--tertiary,
+.product-count,
+.facets-vertical .facets__summary {
+  border-radius: 999px;
+}
+
+/* ============================================================
+   PRODUCT CARDS — centered serif, greige image bg, hover
+   ============================================================ */
+.card-wrapper,
+.product-card-wrapper { text-align: center; }
+
+.card__media,
+.card .media,
+.card--standard .card__inner {
+  background: var(--goop-card-bg);
+}
+.card,
+.card__inner { border-radius: 0 !important; }
+
+.card__content { padding-top: 1.4rem; }
+
+/* brand name — Inter, 11px, lowercase, muted (brief) */
+.card__information .caption,
+.card-information .caption,
+.card .card-information__wrapper .caption {
+  font-family: var(--goop-sans) !important;
+  font-weight: 500;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+  color: #525252;
+  margin-bottom: 0.5rem;
+}
+
+/* product title — serif, regular, normal-case (goop keeps title case) */
+.card__heading,
+.card__heading a {
+  font-family: var(--goop-serif) !important;
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
+
+/* price — serif */
+.price,
+.price__regular,
+.price-item {
+  font-family: var(--goop-serif) !important;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+.price--on-sale .price-item--sale,
+.price__sale .price-item--sale { color: var(--goop-sale); }
+
+/* "quickshop" style on hover */
+.card .quick-add,
+.card__badge + .quick-add { text-transform: lowercase; }
+.quick-add__submit {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  background: rgba(255,255,255,0.85);
+  color: var(--goop-ink);
+  border: none;
+}
+
+/* ============================================================
+   COLLECTION / FACETS  — category pills + clean filter bar
+   ============================================================ */
+.collection-hero__title,
+.collection .title {
+  font-family: var(--goop-display) !important;
+}
+.facets__label,
+.facet-filters__label,
+.facets-vertical .mobile-facets__label {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+  font-size: 1.4rem;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================
+   EDITORIAL SECTIONS — big display headlines
+   ============================================================ */
+.rich-text__heading { font-size: clamp(2.8rem, 4vw, 4.4rem); }
+.rich-text__text,
+.banner__text {
+  font-family: var(--goop-serif);
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: var(--goop-muted);
+}
+.banner__heading { font-size: clamp(3.2rem, 6vw, 6rem); }
+
+/* eyebrow / caption */
+.caption-with-letter-spacing,
+.subtitle {
+  font-family: var(--goop-serif);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  font-size: 1.4rem;
+  color: var(--goop-muted);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer { border-top: 1px solid var(--goop-line); background: var(--goop-white); }
+.footer-block__heading {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.footer__list-social .list-social,
+.footer-block__details-content a,
+.copyright__content {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+}
+
+/* Drawers (cart / mega-menu) keep serif */
+.drawer__inner, .cart-drawer, .menu-drawer {
+  font-family: var(--goop-serif);
+}
+.cart-drawer__heading, .menu-drawer__menu-item {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+}
+
+/* ============================================================
+   ANNOUNCEMENT BAR — slim black, lowercase serif
+   ============================================================ */
+.announcement-bar,
+.utility-bar {
+  font-family: var(--goop-serif) !important;
+}
+.announcement-bar__message,
+.announcement-bar p {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  font-size: 1.3rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+/* ============================================================
+   PRODUCT DETAIL PAGE
+   info column on the left, large image on the right (greige)
+   ============================================================ */
+.product__media-wrapper .media,
+.product__media-item .media {
+  background: var(--goop-card-bg);
+}
+.product__media-wrapper img { mix-blend-mode: multiply; }
+
+/* vendor — Inter, lowercase, muted (brief) */
+.product__text.caption-with-letter-spacing,
+.product .product__vendor,
+.product__column-sticky .caption-with-letter-spacing {
+  font-family: var(--goop-sans) !important;
+  text-transform: lowercase;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  font-size: 1.2rem;
+  color: #525252;
+}
+
+/* title — Inter, normal case (brief: product name is sans) */
+.product__title h1,
+.product__title h2,
+.product__title {
+  font-family: var(--goop-sans) !important;
+  font-weight: 500;
+  font-size: clamp(2rem, 2.4vw, 2.6rem);
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* price */
+.product__info-container .price,
+.product .price__regular .price-item {
+  font-family: var(--goop-serif) !important;
+  font-size: 1.7rem;
+}
+
+/* description */
+.product__description {
+  font-family: var(--goop-serif);
+  font-size: 1.45rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* add to bag button */
+.product-form__submit {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+
+/* collapsible accordion tabs — thin rule, lowercase serif */
+.product__accordion .accordion__title,
+.product .accordion summary,
+.accordion__title {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+.product .accordion,
+.product__accordion { border-top: 1px solid var(--goop-line); }
+.product__accordion .accordion__content,
+.accordion__content {
+  font-family: var(--goop-serif);
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* variant pills — squared, quiet */
+.product-form__input .product-form__label,
+fieldset.product-form__input legend {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+}
+.product-form__input--pill input[type='radio'] + label {
+  border-radius: 0;
+  font-family: var(--goop-serif);
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+}
+
+/* "you may also like" rail heading */
+.related-products .title {
+  font-family: var(--goop-display) !important;
+  text-transform: lowercase;
+}
+
+/* ============================================================
+   HOMEPAGE EDITORIAL IMAGERY (auto-filled free stock)
+   Scoped to homepage section ids so other pages are unaffected.
+   url() is relative to this stylesheet -> same /assets CDN dir.
+   ============================================================ */
+
+/* Hero (image-banner) */
+.template-index [id$="__hero"] .banner__media {
+  background-image: url('goop-hero-v3.jpg');
+  background-size: cover;
+  background-position: center 30%;
+}
+.template-index [id$="__hero"] .banner__media .placeholder-svg,
+.template-index [id$="__hero"] .banner__media svg { display: none !important; }
+
+/* Multicolumn placeholder media */
+.goop-mc-media {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  padding-bottom: 125%;            /* portrait default */
+}
+
+/* Category features: gwyn / goop beauty (portrait) */
+.template-index [id$="__categories"] .goop-mc-col-1 .goop-mc-media {
+  background-image: url('goop-cat-gwyn-v3.jpg');
+}
+.template-index [id$="__categories"] .goop-mc-col-2 .goop-mc-media {
+  background-image: url('goop-cat-beauty-v3.jpg');
+}
+
+/* Editorial tiles: from our editors (landscape) */
+.template-index [id$="__the_edit"] .goop-mc-media { padding-bottom: 66%; }
+.template-index [id$="__the_edit"] .goop-mc-col-1 .goop-mc-media {
+  background-image: url('goop-edit-skincare-v3.jpg');
+}
+.template-index [id$="__the_edit"] .goop-mc-col-2 .goop-mc-media {
+  background-image: url('goop-edit-style-v3.jpg');
+}
+.template-index [id$="__the_edit"] .goop-mc-col-3 .goop-mc-media {
+  background-image: url('goop-edit-wellness-v3.jpg');
+}
+
+/* Podcast (image-with-text) */
+.template-index [id$="__podcast"] .image-with-text__media {
+  background-image: url('goop-podcast-v3.jpg');
+  background-size: cover;
+  background-position: center;
+}
+.template-index [id$="__podcast"] .image-with-text__media .placeholder-svg,
+.template-index [id$="__podcast"] .image-with-text__media svg { display: none !important; }
+
+/* ============================================================
+   CART DRAWER — free shipping progress bar
+   ============================================================ */
+.goop-freeship {
+  padding: 1.6rem 0 1.2rem;
+  border-bottom: 1px solid var(--goop-line);
+  margin-bottom: 1.2rem;
+}
+.goop-freeship__track {
+  height: 3px;
+  width: 100%;
+  background: var(--goop-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.goop-freeship__fill {
+  display: block;
+  height: 100%;
+  background: var(--goop-ink);
+  transition: width 0.4s ease;
+}
+.goop-freeship__msg {
+  font-family: var(--goop-serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  margin: 0.9rem 0 0;
+  color: var(--goop-muted);
+}
+.goop-freeship__msg--done { color: var(--goop-ink); }
+
+.cart-drawer .drawer__heading { text-transform: lowercase; }
+.cart-drawer .cart__checkout-button,
+.cart-drawer .cart__login-paragraph,
+.cart-drawer .cart-item__name {
+  font-family: var(--goop-serif) !important;
+}
+.cart-item__name { text-transform: lowercase; }
+
+/* ============================================================
+   COLLECTION PAGE — clean goop-style filter bar
+   ============================================================ */
+.facets__heading,
+.facets__summary,
+.facet-filters__label,
+.facets__label,
+.facets__selected,
+.product-count__text,
+.facets-vertical .facets__summary,
+.mobile-facets__open {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+}
+.facets__summary { font-size: 1.4rem; }
+.facets__price,
+.facets__list label,
+.mobile-facets__label {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+}
+.collection-hero__title,
+.main-collection-banner .title {
+  font-family: var(--goop-display) !important;
+  text-transform: lowercase;
+  font-size: clamp(2.8rem, 4vw, 4rem);
+}
+.active-facets__button,
+.active-facets__button-inner {
+  font-family: var(--goop-serif) !important;
+  text-transform: lowercase;
+  border-radius: 999px;
+}
+
+/* ============================================================
+   POLISH — spacing, links, rhythm
+   ============================================================ */
+.title-wrapper-with-link { align-items: baseline; }
+.title-wrapper-with-link .link {
+  font-family: var(--goop-serif);
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+  font-style: italic;
+}
+.multicolumn-card__info h3 {
+  font-family: var(--goop-display) !important;
+  text-transform: lowercase;
+  font-weight: 500;
+}
+.multicolumn-card__info p {
+  font-family: var(--goop-serif);
+  color: var(--goop-muted);
+  font-size: 1.45rem;
+}
+.multicolumn .button,
+.multicolumn-card__info .link {
+  text-transform: lowercase;
+  letter-spacing: 0.02em;
+}
+/* tighten section vertical rhythm a touch */
+.image-with-text__heading { font-family: var(--goop-display) !important; text-transform: lowercase; }
+.image-with-text__text { font-family: var(--goop-serif); color: var(--goop-muted); }
+.newsletter-form__field-wrapper input,
+.footer__list input {
+  font-family: var(--goop-serif);
+  border-radius: 0;
+}
+
+/* ============================================================
+   FIDELITY REFINEMENTS (from goop source markup)
+   ============================================================ */
+/* Homepage rail headings are italic, e.g. "new arrivals" */
+.template-index .title-wrapper-with-link .title,
+.template-index .collection .title {
+  font-style: italic;
+  font-size: clamp(2.4rem, 3vw, 3.4rem);
+}
+
+/* Full-viewport editorial hero, text anchored to lower-center */
+.template-index [id$="__hero"] .banner,
+.template-index [id$="__hero"] .banner--large {
+  min-height: calc(92vh - var(--announcement-bar-height, 0px));
+}
+.template-index [id$="__hero"] .banner__content {
+  align-items: flex-end;
+  padding-bottom: 9rem;
+}
+.template-index [id$="__hero"] .banner__heading {
+  font-weight: 500;
+}
+
+/* Quickshop pill: blurred translucent, like goop */
+.card .quick-add__submit,
+.quick-add__submit {
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  min-height: 3.4rem;
+}
+
+/* off-white product card surface */
+.card--standard .card__inner,
+.card__media,
+.product-card-wrapper .media { background: var(--goop-card-bg); }
+
+/* vendor stays lowercase; reaffirm */
+.card__information .caption,
+.card .caption { text-transform: lowercase; }
+
+/* ============================================================
+   POLISH PASS (frontend-design) — quiet-luxury refinement
+   Signature: the hero's Cormorant-italic display + Inter eyebrow.
+   Everything else stays disciplined.
+   ============================================================ */
+
+/* --- Hero: the one bold moment --- */
+.template-index [id$="__hero"] .banner__box { max-width: 80rem; }
+
+/* eyebrow — small, letter-spaced Inter, sitting above the display line */
+.template-index [id$="__hero"] .banner__text {
+  font-family: var(--goop-sans) !important;
+  text-transform: lowercase;
+  letter-spacing: 0.28em;
+  font-size: 1.15rem;
+  font-weight: 400;
+  opacity: 0.92;
+  margin-bottom: 1.4rem;
+}
+
+/* display line — Cormorant italic, light, generous */
+.template-index [id$="__hero"] .banner__heading {
+  font-family: var(--goop-display) !important;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: lowercase;
+  font-size: clamp(2.8rem, 4.6vw, 5.4rem);
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+.template-index [id$="__hero"] .banner__buttons { margin-top: 2.4rem; }
+
+/* --- Buttons: white -> ink on hover (brief hover spec) --- */
+.button,
+.product-form__submit,
+.cart__checkout-button { transition: background-color 0.3s ease, color 0.3s ease; }
+.button:not(.button--primary) {
+  background: #fff;
+  border: 1px solid var(--goop-ink);
+}
+.button:not(.button--primary):hover {
+  background: var(--goop-ink);
+  color: #fff;
+}
+.button--primary:hover { background: #404040; }
+
+/* --- Product cards: refined hover, tighter info rhythm --- */
+.card__media img,
+.card .media img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-wrapper:hover .card__media img,
+.product-card-wrapper:hover .media img { transform: scale(1.03); }
+
+.card__information { padding-top: 1.3rem; }
+.card__information .caption { margin-bottom: 0.4rem; }
+.card__heading { margin-bottom: 0.4rem; line-height: 1.35; }
+.card-information__wrapper > * + * { margin-top: 0.2rem; }
+
+/* price — Inter, quiet */
+.price__regular .price-item,
+.price-item--regular {
+  font-family: var(--goop-sans) !important;
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+  color: #404040;
+}
+
+/* --- Header: airier nav, hairline, subtle sticky lift --- */
+.header__inline-menu .list-menu__item--link,
+.header__menu-item {
+  letter-spacing: 0.03em;
+  font-size: 1.35rem;
+}
+.header { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+.header__heading-link .h2,
+.header__heading-logo {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 3rem;
+}
+.shopify-section-header-sticky .header-wrapper,
+.header-wrapper.shopify-section-header-sticky {
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Announcement bar: a touch tighter --- */
+.announcement-bar__message { font-size: 1.2rem; letter-spacing: 0.04em; }
+
+/* --- Newsletter / section headings breathing room --- */
+.newsletter__wrapper { padding-left: 2rem; padding-right: 2rem; }
+.title-wrapper-with-link { margin-bottom: 2.4rem; }
+
+/* --- Respect reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .card__media img,
+  .card .media img,
+  .button { transition: none !important; }
+  .card-wrapper:hover .card__media img { transform: none; }
+}
+
+/* ============================================================
+   DESIGN-REVIEW FIXES
+   ============================================================ */
+
+/* [MUST] Hero CTA was white-on-white (invisible). Force readable
+   white pill with ink text; invert on hover. */
+.template-index [id$="__hero"] .button,
+.banner .button {
+  background: #ffffff !important;
+  color: var(--goop-ink) !important;
+  border: none !important;
+  min-width: 15rem;
+  letter-spacing: 0.06em;
+}
+.template-index [id$="__hero"] .button:hover,
+.banner .button:hover {
+  background: var(--goop-ink) !important;
+  color: #ffffff !important;
+}
+/* Any white secondary button keeps dark text (prevents white-on-white elsewhere) */
+.button:not(.button--primary) { color: var(--goop-ink); }
+
+/* [MUST/SHOULD] Hero legibility: bottom-weighted gradient + text shadow */
+.template-index [id$="__hero"] .banner__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.5) 0%,
+    rgba(0, 0, 0, 0.12) 42%,
+    rgba(0, 0, 0, 0) 68%
+  );
+  pointer-events: none;
+}
+.template-index [id$="__hero"] .banner__content {
+  text-shadow: 0 1px 22px rgba(0, 0, 0, 0.4);
+}
+
+/* [SHOULD] Eyebrow visibility — larger, brighter, more spaced */
+.template-index [id$="__hero"] .banner__text {
+  font-size: 1.3rem;
+  letter-spacing: 0.32em;
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* [SHOULD] Footer hierarchy — clearer headings, comfortable links */
+.footer__content-top { padding-bottom: 4rem; }
+.footer-block__heading {
+  margin-bottom: 1.6rem;
+  color: var(--goop-ink);
+}
+.footer-block__details-content .list-menu__item,
+.footer__list a {
+  font-family: var(--goop-sans) !important;
+  font-size: 1.35rem;
+  color: #525252;
+  line-height: 2.1;
+}
+.footer-block__details-content .list-menu__item:hover,
+.footer__list a:hover { color: var(--goop-ink); }
+.footer .copyright__content { color: #737373; font-size: 1.2rem; }
+
+/* [SHOULD][A11Y] Visible, consistent keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+.button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--goop-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+/* on dark hero, focus ring needs light color */
+.template-index [id$="__hero"] .button:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* [COULD] Hero line length / centering on very wide screens */
+.template-index [id$="__hero"] .banner__heading { max-width: 18ch; margin-inline: auto; }
+
+/* [COULD] Catalog empty-state reads intentional, not broken */
+.collection .loading-overlay__spinner ~ .title,
+.collection__empty .title,
+.empty-state__title { font-style: italic; }
+.template-collection .collection .grid--1-col .title-wrapper { padding: 6rem 0; }
+
+/* [A11Y] Minimum touch target for header icons & pagination */
+.header__icon,
+.header__menu-item,
+.pagination__item {
+  min-height: 4.4rem;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Custom mega-nav replaces Dawn's inline desktop menu */
+.header__inline-menu { display: none !important; }
+.header { padding-bottom: 1.2rem; }
+
+/* ============================================================
+   SHOPIFY-EXPERT CRO + CONSISTENCY PASS
+   ============================================================ */
+
+/* Lowercase headline consistency across system pages (brief).
+   Product titles are intentionally excluded (handled above). */
+.cart__empty-text,
+.cart__warnings .title,
+.cart__login-title,
+.template-404 .title,
+main .shopify-section--main-404 .title,
+.search__heading,
+.main-search .title,
+.list-collections__title,
+.customer h1,
+.customer h2,
+.account h1 {
+  text-transform: lowercase;
+}
+
+/* Empty cart / 404 / search states read intentional, generous */
+.cart__empty-text,
+.template-404 .title {
+  font-family: var(--goop-display) !important;
+  font-style: italic;
+  font-weight: 300;
+}
+.cart__warnings,
+.template-404 .center { padding-block: 8rem; }
+
+/* Value-props bar — quiet hairline rhythm */
+.goop-vp__title { color: var(--goop-ink); }
+
+/* Newsletter section — make the incentive the focal point */
+.newsletter__subheading,
+.newsletter .rich-text__text { color: #525252; font-size: 1.5rem; }
+.newsletter-form__field-wrapper .field__input { min-height: 4.6rem; }
+.newsletter-form__button { min-height: 4.6rem; }
+
+/* Footer — brand block + columns hierarchy */
+.footer-block--newsletter .footer-block__heading {
+  font-family: var(--goop-display) !important;
+  font-style: italic;
+  text-transform: lowercase;
+  font-size: 2rem;
+  font-weight: 300;
+}
+.footer__follow-on-shop,
+.footer__list-social { margin-top: 1.2rem; }
+.footer-block__details-content { font-family: var(--goop-sans) !important; }
+
+/* Announcement bar links inherit, stay readable on black */
+.announcement-bar a,
+.announcement-bar__link { color: #fff; }
+.announcement-bar a:hover { opacity: 0.8; }
+
+/* Sale price = red, original struck-through grey (brief) */
+.price--on-sale .price-item--regular { color: #a3a3a3; text-decoration: line-through; }
+.price--on-sale .price-item--sale { color: var(--goop-sale); }
+
+/* Cart drawer checkout = primary ink button (clear final CTA) */
+.cart__checkout-button,
+.cart-drawer .cart__checkout-button {
+  background: var(--goop-ink) !important;
+  color: #fff !important;
+}
+.cart__checkout-button:hover { background: #404040 !important; }
+

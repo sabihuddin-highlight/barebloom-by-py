@@ -106,55 +106,6 @@
         "padding_bottom": 48
       }
     },
-    "the_edit": {
-      "type": "multicolumn",
-      "blocks": {
-        "e1": {
-          "type": "column",
-          "settings": {
-            "title": "the skin care shop",
-            "text": "<p>potent clinical creams, serums, and more for transformative results.</p>",
-            "link_label": "shop now",
-            "link": "shopify://collections/all"
-          }
-        },
-        "e2": {
-          "type": "column",
-          "settings": {
-            "title": "style",
-            "text": "<p>5 ways to refresh your warm-weather wardrobe.</p>",
-            "link_label": "read now",
-            "link": "shopify://collections/all"
-          }
-        },
-        "e3": {
-          "type": "column",
-          "settings": {
-            "title": "wellness",
-            "text": "<p>can a hotel make wellness feel less complicated?</p>",
-            "link_label": "read now",
-            "link": "shopify://collections/all"
-          }
-        }
-      },
-      "block_order": ["e1", "e2", "e3"],
-      "settings": {
-        "title": "from our editors",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "columns_desktop": 3,
-        "column_alignment": "left",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 48
-      }
-    },
     "bestsellers": {
       "type": "goop-product-grid",
       "blocks": {
@@ -178,46 +129,6 @@
         "padding_bottom": 48
       }
     },
-    "podcast": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "the goop podcast",
-            "heading_size": "h1"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>conversations on wellness, beauty, relationships, and the things we're curious about.</p>",
-            "text_style": "body"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "button_label": "listen now",
-            "button_link": "shopify://collections/all",
-            "button_style_secondary": false
-          }
-        }
-      },
-      "block_order": ["heading", "text", "button"],
-      "settings": {
-        "height": "large",
-        "desktop_image_width": "medium",
-        "layout": "image_first",
-        "desktop_content_position": "middle",
-        "desktop_content_alignment": "left",
-        "content_layout": "no-overlap",
-        "color_scheme": "scheme-2",
-        "mobile_content_alignment": "left",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
     "valueprops": {
       "type": "goop-value-props",
       "blocks": {
@@ -233,34 +144,6 @@
         "show_bottom_border": true,
         "padding_top": 32,
         "padding_bottom": 32
-      }
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "join the goop list"
-          }
-        },
-        "paragraph": {
-          "type": "paragraph",
-          "settings": {
-            "text": "<p>subscribe and get 10% off your first order, plus early access to new arrivals and wellness edits.</p>"
-          }
-        },
-        "email": {
-          "type": "email_form",
-          "settings": {}
-        }
-      },
-      "block_order": ["heading", "paragraph", "email"],
-      "settings": {
-        "color_scheme": "scheme-2",
-        "full_width": true,
-        "padding_top": 64,
-        "padding_bottom": 64
       }
     }
   },

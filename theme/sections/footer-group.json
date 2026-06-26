@@ -31,8 +31,8 @@
       "block_order": ["brand", "shop_links", "help_links"],
       "settings": {
         "color_scheme": "scheme-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "subscribe & save 10% on your first order",
+        "newsletter_enable": false,
+        "newsletter_heading": "",
         "enable_follow_on_shop": true,
         "show_social": true,
         "enable_country_selector": true,

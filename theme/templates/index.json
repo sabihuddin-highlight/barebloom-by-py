@@ -6,14 +6,14 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "the print shop",
+            "text": "the new season",
             "text_style": "subtitle"
           }
         },
         "caption": {
           "type": "heading",
           "settings": {
-            "heading": "summer's best stripes, from marinières to prep-school cool.",
+            "heading": "clean beauty, considered design, and the things we love.",
             "heading_size": "h0"
           }
         },
@@ -46,14 +46,14 @@
     "new_arrivals": {
       "type": "goop-product-grid",
       "blocks": {
-        "n1": { "type": "product", "settings": { "image": "p-serum.jpg", "vendor": "goop beauty", "title": "Vitamin C Glow Serum", "price": "$98", "compare_at": "$120", "badge": "new" } },
-        "n2": { "type": "product", "settings": { "image": "p-cream.jpg", "vendor": "goop beauty", "title": "Overnight Restore Cream", "price": "$72" } },
-        "n3": { "type": "product", "settings": { "image": "p-oil.jpg", "vendor": "goop beauty", "title": "Nourishing Facial Oil", "price": "$58", "badge": "new" } },
-        "n4": { "type": "product", "settings": { "image": "p-perfume.jpg", "vendor": "goop beauty", "title": "Eau de Parfum", "price": "$135" } },
-        "n5": { "type": "product", "settings": { "image": "p-sweater.jpg", "vendor": "gwyn", "title": "The Knit Sweater", "price": "$325" } },
-        "n6": { "type": "product", "settings": { "image": "p-trouser.jpg", "vendor": "gwyn", "title": "Wide-Leg Trouser", "price": "$295" } },
-        "n7": { "type": "product", "settings": { "image": "p-tote.jpg", "vendor": "gwyn", "title": "Structured Leather Tote", "price": "$495" } },
-        "n8": { "type": "product", "settings": { "image": "p-candle.jpg", "vendor": "goop home", "title": "Signature Scented Candle", "price": "$72" } }
+        "n1": { "type": "product", "settings": { "image": "p-serum.jpg", "vendor": "barebloom beauty", "title": "Vitamin C Glow Serum", "price": "$98", "compare_at": "$120", "badge": "new" } },
+        "n2": { "type": "product", "settings": { "image": "p-cream.jpg", "vendor": "barebloom beauty", "title": "Overnight Restore Cream", "price": "$72" } },
+        "n3": { "type": "product", "settings": { "image": "p-oil.jpg", "vendor": "barebloom beauty", "title": "Nourishing Facial Oil", "price": "$58", "badge": "new" } },
+        "n4": { "type": "product", "settings": { "image": "p-perfume.jpg", "vendor": "barebloom beauty", "title": "Eau de Parfum", "price": "$135" } },
+        "n5": { "type": "product", "settings": { "image": "p-sweater.jpg", "vendor": "barebloom", "title": "The Knit Sweater", "price": "$325" } },
+        "n6": { "type": "product", "settings": { "image": "p-trouser.jpg", "vendor": "barebloom", "title": "Wide-Leg Trouser", "price": "$295" } },
+        "n7": { "type": "product", "settings": { "image": "p-tote.jpg", "vendor": "barebloom", "title": "Structured Leather Tote", "price": "$495" } },
+        "n8": { "type": "product", "settings": { "image": "p-candle.jpg", "vendor": "barebloom home", "title": "Signature Scented Candle", "price": "$72" } }
       },
       "block_order": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"],
       "settings": {
@@ -72,18 +72,18 @@
         "c1": {
           "type": "column",
           "settings": {
-            "title": "gwyn",
-            "text": "<p>explore the spring collection.</p>",
-            "link_label": "shop now",
+            "title": "the beauty shop",
+            "text": "<p>clean, effective formulas for every day.</p>",
+            "link_label": "shop beauty",
             "link": "shopify://collections/all"
           }
         },
         "c2": {
           "type": "column",
           "settings": {
-            "title": "goop beauty",
-            "text": "<p>we set the bar in clean beauty.</p>",
-            "link_label": "shop now",
+            "title": "the wellness shop",
+            "text": "<p>supplements and rituals to feel your best.</p>",
+            "link_label": "shop wellness",
             "link": "shopify://collections/all"
           }
         }
@@ -158,14 +158,14 @@
     "bestsellers": {
       "type": "goop-product-grid",
       "blocks": {
-        "b1": { "type": "product", "settings": { "image": "p-multivitamin.jpg", "vendor": "goop wellness", "title": "The Daily Multivitamin", "price": "$55", "badge": "bestseller" } },
-        "b2": { "type": "product", "settings": { "image": "p-sleep.jpg", "vendor": "goop wellness", "title": "Deep Sleep Support", "price": "$45" } },
-        "b3": { "type": "product", "settings": { "image": "p-adaptogen.jpg", "vendor": "goop wellness", "title": "Calm Adaptogen Powder", "price": "$60" } },
-        "b4": { "type": "product", "settings": { "image": "p-lipbalm.jpg", "vendor": "goop beauty", "title": "Hydrating Lip Balm", "price": "$28" } },
-        "b5": { "type": "product", "settings": { "image": "p-mask.jpg", "vendor": "goop", "title": "Pure Silk Sleep Mask", "price": "$38" } },
-        "b6": { "type": "product", "settings": { "image": "p-bathsoak.jpg", "vendor": "goop wellness", "title": "Mineral Bath Soak", "price": "$42", "compare_at": "$52" } },
-        "b7": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "goop home", "title": "Ceramic Diffuser", "price": "$88" } },
-        "b8": { "type": "product", "settings": { "image": "p-blanket.jpg", "vendor": "goop home", "title": "Washed Linen Throw", "price": "$165" } }
+        "b1": { "type": "product", "settings": { "image": "p-multivitamin.jpg", "vendor": "barebloom wellness", "title": "The Daily Multivitamin", "price": "$55", "badge": "bestseller" } },
+        "b2": { "type": "product", "settings": { "image": "p-sleep.jpg", "vendor": "barebloom wellness", "title": "Deep Sleep Support", "price": "$45" } },
+        "b3": { "type": "product", "settings": { "image": "p-adaptogen.jpg", "vendor": "barebloom wellness", "title": "Calm Adaptogen Powder", "price": "$60" } },
+        "b4": { "type": "product", "settings": { "image": "p-lipbalm.jpg", "vendor": "barebloom beauty", "title": "Hydrating Lip Balm", "price": "$28" } },
+        "b5": { "type": "product", "settings": { "image": "p-mask.jpg", "vendor": "barebloom", "title": "Pure Silk Sleep Mask", "price": "$38" } },
+        "b6": { "type": "product", "settings": { "image": "p-bathsoak.jpg", "vendor": "barebloom wellness", "title": "Mineral Bath Soak", "price": "$42", "compare_at": "$52" } },
+        "b7": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "barebloom home", "title": "Ceramic Diffuser", "price": "$88" } },
+        "b8": { "type": "product", "settings": { "image": "p-blanket.jpg", "vendor": "barebloom home", "title": "Washed Linen Throw", "price": "$165" } }
       },
       "block_order": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
       "settings": {
@@ -269,9 +269,6 @@
     "valueprops",
     "new_arrivals",
     "categories",
-    "the_edit",
-    "bestsellers",
-    "podcast",
-    "newsletter"
+    "bestsellers"
   ]
 }

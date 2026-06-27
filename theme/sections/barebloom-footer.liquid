@@ -1,0 +1,91 @@
+{%- comment -%} BAREBLOOM — custom footer {%- endcomment -%}
+{%- style -%}
+  .bb-footer { background: #161412; color: #cfc9bf; position: relative; overflow: hidden; }
+  .bb-footer__watermark { position: absolute; left: 50%; bottom: -3.5rem; transform: translateX(-50%); font-family: var(--goop-display, Georgia), serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(8rem, 20vw, 26rem); color: rgba(255,255,255,0.035); line-height: 1; white-space: nowrap; pointer-events: none; }
+  .bb-footer__inner { position: relative; z-index: 2; max-width: var(--page-width, 1400px); margin: 0 auto; padding: 7rem 4rem 3rem; }
+  .bb-footer__top { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 4rem; padding-bottom: 5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .bb-footer__brand-name { font-family: var(--goop-display, Georgia), serif; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; font-size: 2.6rem; color: #fff; margin: 0 0 1.6rem; }
+  .bb-footer__tagline { font-family: var(--goop-sans, Inter), sans-serif; font-size: 1.45rem; line-height: 1.7; max-width: 34ch; color: #b3aca0; margin: 0 0 2.4rem; }
+  .bb-footer__social { display: flex; gap: 1.6rem; }
+  .bb-footer__social a { color: #cfc9bf; transition: color .25s ease; }
+  .bb-footer__social a:hover { color: #fff; }
+  .bb-footer__social svg { width: 2rem; height: 2rem; display: block; }
+  .bb-footer__col-title { font-family: var(--goop-sans, Inter), sans-serif; text-transform: lowercase; letter-spacing: 0.16em; font-size: 1.15rem; font-weight: 600; color: #fff; margin: 0 0 1.8rem; }
+  .bb-footer__list { list-style: none; margin: 0; padding: 0; }
+  .bb-footer__list li { margin-bottom: 1.1rem; }
+  .bb-footer__list a { font-family: var(--goop-sans, Inter), sans-serif; font-size: 1.4rem; color: #b3aca0; transition: color .25s ease; }
+  .bb-footer__list a:hover { color: #fff; text-decoration: none; }
+  .bb-footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding-top: 2.6rem; flex-wrap: wrap; }
+  .bb-footer__copy { font-family: var(--goop-sans, Inter), sans-serif; font-size: 1.2rem; color: #8c867b; }
+  .bb-footer__pay { display: flex; gap: 1rem; align-items: center; }
+  .bb-footer__pay span { font-family: var(--goop-sans, Inter), sans-serif; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: lowercase; color: #cfc9bf; border: 1px solid rgba(255,255,255,0.18); border-radius: 4px; padding: 0.4rem 0.9rem; }
+  @media (max-width: 749px) {
+    .bb-footer__inner { padding: 5rem 2rem 2.5rem; }
+    .bb-footer__top { grid-template-columns: 1fr 1fr; gap: 3rem 2rem; }
+    .bb-footer__brand { grid-column: 1 / -1; }
+    .bb-footer__bottom { flex-direction: column; align-items: flex-start; }
+  }
+{%- endstyle -%}
+
+<footer class="bb-footer" role="contentinfo">
+  <div class="bb-footer__watermark" aria-hidden="true">barebloom</div>
+  <div class="bb-footer__inner">
+    <div class="bb-footer__top">
+      <div class="bb-footer__brand">
+        <p class="bb-footer__brand-name">BAREBLOOM</p>
+        <p class="bb-footer__tagline">{{ section.settings.tagline }}</p>
+        <div class="bb-footer__social">
+          <a href="{{ section.settings.instagram | default: '#' }}" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="{{ section.settings.tiktok | default: '#' }}" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2 1.5 3.6 3.5 3.9V9.5c-1.3.1-2.5-.3-3.6-1v6.1c0 3.1-2.5 5.4-5.5 5.4S5.4 17.7 5.4 14.6c0-2.9 2.2-5.2 5-5.4v2.7c-1.2.2-2.2 1.2-2.2 2.6 0 1.5 1.2 2.7 2.6 2.7s2.6-1.2 2.6-2.7V3h2.6Z"/></svg></a>
+          <a href="{{ section.settings.pinterest | default: '#' }}" aria-label="Pinterest"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.1-2 .1-2.9l1.1-4.7s-.3-.6-.3-1.4c0-1.3.8-2.3 1.7-2.3.8 0 1.2.6 1.2 1.4 0 .8-.5 2-.8 3.2-.2.9.5 1.7 1.4 1.7 1.7 0 2.9-2.2 2.9-4.7 0-1.9-1.3-3.4-3.7-3.4a4.3 4.3 0 0 0-4.5 4.3c0 .9.3 1.5.7 2 .1.2.2.3.1.5l-.2.9c-.1.3-.3.4-.5.2-1.1-.5-1.7-1.9-1.7-3.1 0-2.5 1.8-5.4 5.6-5.4 3 0 5 2.1 5 4.4 0 3-1.7 5.3-4.2 5.3-.9 0-1.7-.5-1.9-1l-.6 2.2c-.2.7-.6 1.5-.9 2a10 10 0 1 0 3-19.5Z"/></svg></a>
+          <a href="{{ section.settings.facebook | default: '#' }}" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h2.5V6H14c-2 0-3.3 1.3-3.3 3.3V11H8.5v3h2.2v7h3v-7h2.3l.5-3h-2.8V9.6c0-.4.3-.6.8-.6Z"/></svg></a>
+        </div>
+      </div>
+      {%- for block in section.blocks -%}
+        <div class="bb-footer__col" {{ block.shopify_attributes }}>
+          <p class="bb-footer__col-title">{{ block.settings.title }}</p>
+          <ul class="bb-footer__list">
+            {%- assign labels = block.settings.labels | split: ',' -%}
+            {%- assign links = block.settings.links | split: ',' -%}
+            {%- for label in labels -%}
+              {%- assign idx = forloop.index0 -%}
+              <li><a href="{{ links[idx] | default: '/collections/all' | strip }}">{{ label | strip }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="bb-footer__bottom">
+      <p class="bb-footer__copy">© {{ 'now' | date: '%Y' }} BAREBLOOM. all rights reserved.</p>
+      <div class="bb-footer__pay">
+        <span>visa</span><span>mastercard</span><span>amex</span><span>paypal</span><span>shop pay</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "BAREBLOOM footer",
+  "settings": [
+    { "type": "textarea", "id": "tagline", "label": "Tagline", "default": "clean beauty, considered design, and the things we love — curated for how you live now." },
+    { "type": "url", "id": "instagram", "label": "Instagram" },
+    { "type": "url", "id": "tiktok", "label": "TikTok" },
+    { "type": "url", "id": "pinterest", "label": "Pinterest" },
+    { "type": "url", "id": "facebook", "label": "Facebook" }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "shop" },
+        { "type": "textarea", "id": "labels", "label": "Labels (comma-separated)", "default": "new arrivals, beauty, wellness, home, sale" },
+        { "type": "textarea", "id": "links", "label": "Links (comma-separated, match labels)", "default": "/collections/all, /collections/all, /collections/all, /collections/all, /collections/all" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "BAREBLOOM footer" } ]
+}
+{% endschema %}

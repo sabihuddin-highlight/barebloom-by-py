@@ -3,49 +3,42 @@
   "type": "footer",
   "sections": {
     "footer": {
-      "type": "footer",
+      "type": "barebloom-footer",
       "blocks": {
-        "brand": {
-          "type": "brand_information",
+        "shop": {
+          "type": "column",
           "settings": {
-            "brand_headline": "wellness, beauty & the things we love — curated for how you live now.",
-            "show_social": true,
-            "enable_follow_on_shop": true
+            "title": "shop",
+            "labels": "new arrivals, beauty, wellness, home, sale",
+            "links": "/collections/all, /collections/all, /collections/all, /collections/all, /collections/all"
           }
         },
-        "shop_links": {
-          "type": "link_list",
+        "company": {
+          "type": "column",
           "settings": {
-            "heading": "shop",
-            "menu": "footer"
+            "title": "company",
+            "labels": "about barebloom, our story, sustainability, stockists",
+            "links": "/collections/all, /collections/all, /collections/all, /collections/all"
           }
         },
-        "help_links": {
-          "type": "link_list",
+        "help": {
+          "type": "column",
           "settings": {
-            "heading": "help",
-            "menu": "footer"
+            "title": "help",
+            "labels": "shipping & returns, search, my account, contact",
+            "links": "/collections/all, /search, /account, /collections/all"
           }
         }
       },
-      "block_order": ["brand", "shop_links", "help_links"],
+      "block_order": ["shop", "company", "help"],
       "settings": {
-        "color_scheme": "scheme-1",
-        "newsletter_enable": false,
-        "newsletter_heading": "",
-        "enable_follow_on_shop": true,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "tagline": "clean beauty, considered design, and the things we love — curated for how you live now.",
+        "instagram": "https://instagram.com",
+        "tiktok": "https://tiktok.com",
+        "pinterest": "https://pinterest.com",
+        "facebook": "https://facebook.com"
       }
     }
   },
-  "order": [
-    "footer"
-  ]
+  "order": ["footer"]
 }

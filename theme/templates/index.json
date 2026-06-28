@@ -6,14 +6,14 @@
         "text": {
           "type": "text",
           "settings": {
-            "text": "the new season",
+            "text": "the summer hair reset",
             "text_style": "subtitle"
           }
         },
         "caption": {
           "type": "heading",
           "settings": {
-            "heading": "clean beauty, considered design, and the things we love.",
+            "heading": "cleanse, nourish, shine.",
             "heading_size": "h0"
           }
         },
@@ -46,13 +46,13 @@
     "new_arrivals": {
       "type": "goop-product-grid",
       "blocks": {
-        "n1": { "type": "product", "settings": { "image": "p-serum.jpg", "vendor": "barebloom beauty", "title": "Vitamin C Glow Serum", "price": "$98", "compare_at": "$120", "badge": "new" } },
+        "n1": { "type": "product", "settings": { "image": "bb-product.jpg", "vendor": "barebloom by py", "title": "Moisture Shampoo", "price": "$32", "badge": "new" } },
         "n2": { "type": "product", "settings": { "image": "p-cream.jpg", "vendor": "barebloom beauty", "title": "Overnight Restore Cream", "price": "$72" } },
         "n3": { "type": "product", "settings": { "image": "p-oil.jpg", "vendor": "barebloom beauty", "title": "Nourishing Facial Oil", "price": "$58", "badge": "new" } },
         "n4": { "type": "product", "settings": { "image": "p-perfume.jpg", "vendor": "barebloom beauty", "title": "Eau de Parfum", "price": "$135" } },
-        "n5": { "type": "product", "settings": { "image": "p-sweater.jpg", "vendor": "barebloom", "title": "The Knit Sweater", "price": "$325" } },
-        "n6": { "type": "product", "settings": { "image": "p-trouser.jpg", "vendor": "barebloom", "title": "Wide-Leg Trouser", "price": "$295" } },
-        "n7": { "type": "product", "settings": { "image": "p-tote.jpg", "vendor": "barebloom", "title": "Structured Leather Tote", "price": "$495" } },
+        "n5": { "type": "product", "settings": { "image": "p-lipbalm.jpg", "vendor": "barebloom beauty", "title": "Hydrating Lip Balm", "price": "$28" } },
+        "n6": { "type": "product", "settings": { "image": "p-bathsoak.jpg", "vendor": "barebloom body", "title": "Mineral Bath Soak", "price": "$42" } },
+        "n7": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "barebloom home", "title": "Ceramic Diffuser", "price": "$88" } },
         "n8": { "type": "product", "settings": { "image": "p-candle.jpg", "vendor": "barebloom home", "title": "Signature Scented Candle", "price": "$72" } }
       },
       "block_order": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"],
@@ -69,16 +69,17 @@
     "feature_beauty": {
       "type": "barebloom-feature",
       "settings": {
-        "image": "bb-feature-beauty.jpg",
-        "eyebrow": "the summer beauty edit",
-        "heading": "cleanse, nourish, glow.",
-        "text": "Clean, clinical formulas for radiant, healthy-looking skin.",
-        "button_label": "shop beauty",
+        "image": "bb-panel-2.jpg",
+        "image_side": "left",
+        "scheme": "green",
+        "focal": "center top",
+        "fit": "cover",
+        "eyebrow": "the wash ritual",
+        "heading": "moisture, morning to night.",
+        "text": "A creamy, sulfate-free duo that gently cleanses and protects color — for soft, healthy-looking hair.",
+        "button_label": "shop the set",
         "button_link": "/collections/all",
-        "height": 80,
-        "overlay": 40,
-        "align": "center",
-        "valign": "middle"
+        "min_height": 660
       }
     },
     "categories": {
@@ -124,16 +125,17 @@
     "feature_wellness": {
       "type": "barebloom-feature",
       "settings": {
-        "image": "bb-feature-wellness.jpg",
-        "eyebrow": "wellness, considered",
-        "heading": "a ritual for every day.",
-        "text": "Supplements, soaks, and rituals to help you feel your best.",
-        "button_label": "shop wellness",
+        "image": "bb-panel-3.jpg",
+        "image_side": "right",
+        "scheme": "cream",
+        "focal": "center",
+        "fit": "contain",
+        "eyebrow": "summer '26",
+        "heading": "keep your cool.",
+        "text": "Our milk protein + aloe formula, made for sun, salt, and long bright days.",
+        "button_label": "shop now",
         "button_link": "/collections/all",
-        "height": 70,
-        "overlay": 50,
-        "align": "left",
-        "valign": "bottom"
+        "min_height": 700
       }
     },
     "bestsellers": {

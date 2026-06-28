@@ -378,9 +378,9 @@ fieldset.product-form__input legend {
 
 /* Hero (image-banner) */
 .template-index [id$="__hero"] .banner__media {
-  background-image: url('goop-hero-v3.jpg');
+  background-image: url('bb-panel-1.jpg');
   background-size: cover;
-  background-position: center 30%;
+  background-position: center 58%;
 }
 .template-index [id$="__hero"] .banner__media .placeholder-svg,
 .template-index [id$="__hero"] .banner__media svg { display: none !important; }
@@ -844,4 +844,43 @@ main .shopify-section--main-404 .title,
   color: #fff !important;
 }
 .cart__checkout-button:hover { background: #404040 !important; }
+
+/* ============================================================
+   BAREBLOOM brand accent — olive green (from the product)
+   Clean black/white label base + green as the signature accent.
+   ============================================================ */
+:root { --bb-green: #5e7a2e; --bb-green-deep: #4c6325; --bb-green-soft: #a9c06a; }
+
+/* Announcement bar -> olive green */
+.announcement-bar { background: var(--bb-green-deep) !important; }
+.announcement-bar__message,
+.announcement-bar p,
+.announcement-bar a { color: #fff !important; }
+
+/* Product badges -> green */
+.gpg-badge { background: var(--bb-green) !important; color: #fff !important; letter-spacing: 0.08em; }
+
+/* Value-prop titles -> green */
+.goop-vp__title { color: var(--bb-green) !important; }
+
+/* Secondary / hero buttons hover -> green fill */
+.button:not(.button--primary):hover,
+.template-index [id$="__hero"] .button:hover,
+.banner .button:hover { background: var(--bb-green) !important; color: #fff !important; border-color: var(--bb-green) !important; }
+
+/* Editorial "view all" links + section links -> green */
+.gpg-link,
+.title-wrapper-with-link .link { color: var(--bb-green); }
+.gpg-link:hover { color: var(--bb-green-deep); }
+
+/* Sale nav item stays distinct but on-brand: keep red for clarity */
+
+/* Footer accents */
+.bb-footer__social a:hover { color: var(--bb-green-soft) !important; }
+.bb-footer__col-title { color: #fff; }
+.bb-footer__list a:hover { color: var(--bb-green-soft) !important; }
+
+/* Mega-nav: green underline on hover + featured caption */
+.goop-nav__link:hover,
+.goop-nav__sublist a:hover { text-decoration-color: var(--bb-green); }
 

@@ -6,7 +6,7 @@
   }
   .goop-vp__grid {
     display: grid;
-    grid-template-columns: repeat({{ section.blocks.size }}, 1fr);
+    grid-template-columns: repeat({{ section.blocks.size | at_least: 1 }}, 1fr);
     gap: 2rem;
     max-width: var(--page-width, 1400px);
     margin: 0 auto;

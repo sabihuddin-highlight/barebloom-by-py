@@ -10,8 +10,8 @@ clone, then fully rebranded to BAREBLOOM.
 
 - **Store URL:** `goop-7khxjxip.myshopify.com` (free Partner **development store**; the
   `.myshopify.com` handle can't change but the display name is **BAREBLOOM**)
-- **Storefront password:** `tahpru` (dev stores are password-locked; needed to view the live site
-  or screenshot it headlessly)
+- **Storefront password:** _(redacted — ask the owner / stored in a password manager)_ (dev stores are
+  password-locked; needed to view the live site or screenshot it headlessly)
 - **Admin:** log in at partners.shopify.com → Stores → this store. (Partner account = the email
   used to create it.)
 - **Live theme:** **"BAREBLOOM"** = theme id `150877503649` (published)
@@ -30,7 +30,7 @@ clone, then fully rebranded to BAREBLOOM.
 ## 2. Credentials / access needed to keep working
 
 - **Shopify Partner login** (web, works anywhere) — the main thing.
-- **Storefront password:** `tahpru`
+- **Storefront password:** _(redacted — ask the owner / stored in a password manager)_
 - **Admin API token** (`shpat_…`) from the custom app **"builder"** (scopes: `read_themes`,
   `write_themes`). This is how we deploy. If lost: Admin → Settings → Apps → Develop apps →
   builder → API credentials → reveal token. **Treat as a secret; don't commit it.**
@@ -63,7 +63,7 @@ fetch(base, { method:'PUT', headers:{'X-Shopify-Access-Token':TOKEN,'Content-Typ
 - **PowerShell `ConvertTo-Json` balloons** a 10KB file → 4MB → 400 error. Use **Node `JSON.stringify`**.
 - `shopify theme pull --only` writes no file on Windows here; use the Admin API GET to read assets.
 - Static `url('x.jpg')` in CSS is CDN-cached — bump the filename (e.g. `-v2`) when replacing an image.
-- The storefront is password-locked; to screenshot, use Playwright and submit `tahpru` on `/password`.
+- The storefront is password-locked; to screenshot, use Playwright and submit the storefront password on `/password`.
 
 ---
 
@@ -77,8 +77,11 @@ fetch(base, { method:'PUT', headers:{'X-Shopify-Access-Token':TOKEN,'Content-Typ
 - `theme/sections/barebloom-footer.liquid` — dark footer w/ brand watermark, columns, social, payment.
 - `theme/sections/goop-product-grid.liquid` — placeholder product cards (single product now).
 - `theme/sections/goop-value-props.liquid` — trust bar.
-- `theme/templates/index.json` — homepage: hero (bb-hero.jpg) → value props → product spotlight
-  (bb-product.jpg) → 2 split panels (bb-panel-2 washroom, bb-panel-3 campaign).
+- `theme/templates/index.json` — homepage order: hero → value props → product spotlight (bb-product.jpg,
+  a barebloom-feature panel) → 2 more barebloom-feature panels (bb-panel-2 washroom, bb-panel-3 campaign).
+  NOTE: the hero image is NOT set in index.json — it's a CSS background `url('bb-hero.jpg')` in
+  `goop-custom.css` (`.template-index [id$="__hero"] .banner__media`); to swap the hero, change the CSS
+  and bump the filename per the CDN gotcha above.
 - `theme/templates/collection.json` — single product (Moisture Shampoo).
 - Brand photos in `theme/assets/`: `bb-hero.jpg`, `bb-panel-1/2/3.jpg`, `bb-product.jpg`.
 

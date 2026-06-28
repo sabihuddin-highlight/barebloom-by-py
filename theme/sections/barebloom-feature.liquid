@@ -19,7 +19,7 @@
 {%- style -%}
   #bbf-{{ section.id }} { display: flex; flex-direction: {% if s.image_side == 'right' %}row-reverse{% else %}row{% endif %}; width: 100%; min-height: {{ s.min_height }}px; background: {{ bg }}; }
   #bbf-{{ section.id }} .bbf-media { flex: 1 1 50%; position: relative; overflow: hidden; min-height: 320px; }
-  #bbf-{{ section.id }} .bbf-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ s.fit | default: 'cover' }}; object-position: {{ s.focal }}; }
+  #bbf-{{ section.id }} .bbf-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: {{ s.fit | default: 'cover' }}; object-position: {{ s.focal | default: 'center' }}; }
   #bbf-{{ section.id }} .bbf-content { flex: 1 1 50%; display: flex; flex-direction: column; justify-content: center; padding: clamp(3rem, 6vw, 8rem); color: {{ fg }}; }
   #bbf-{{ section.id }} .bbf-eyebrow { font-family: var(--goop-sans, Inter), sans-serif; text-transform: lowercase; letter-spacing: 0.26em; font-size: 1.15rem; margin: 0 0 1.6rem; color: {{ fg }}; }
   #bbf-{{ section.id }} .bbf-heading { font-family: var(--goop-display, Georgia), serif; font-style: italic; font-weight: 300; text-transform: lowercase; font-size: clamp(2.8rem, 3.4vw, 4.6rem); line-height: 1.05; margin: 0; max-width: 16ch; color: {{ fg }}; }
@@ -35,13 +35,13 @@
 
 <section id="bbf-{{ section.id }}" class="bbf">
   <div class="bbf-media">
-    {%- if s.image != blank -%}<img src="{{ s.image | asset_url }}" alt="{{ s.heading | escape }}" loading="lazy">{%- endif -%}
+    {%- if s.image != blank -%}<img src="{{ s.image | asset_url }}" alt="{{ s.image_alt | escape }}" loading="lazy">{%- endif -%}
   </div>
   <div class="bbf-content">
-    {%- if s.eyebrow != blank -%}<p class="bbf-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
-    {%- if s.heading != blank -%}<h2 class="bbf-heading">{{ s.heading }}</h2>{%- endif -%}
-    {%- if s.text != blank -%}<p class="bbf-text">{{ s.text }}</p>{%- endif -%}
-    {%- if s.button_label != blank -%}<a class="bbf-btn" href="{{ s.button_link | default: '/collections/all' }}">{{ s.button_label }}</a>{%- endif -%}
+    {%- if s.eyebrow != blank -%}<p class="bbf-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    {%- if s.heading != blank -%}<h2 class="bbf-heading">{{ s.heading | escape }}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<p class="bbf-text">{{ s.text | escape }}</p>{%- endif -%}
+    {%- if s.button_label != blank -%}<a class="bbf-btn" href="{{ s.button_link | default: '/collections/all' }}">{{ s.button_label | escape }}</a>{%- endif -%}
   </div>
 </section>
 
@@ -52,6 +52,7 @@
   "class": "section",
   "settings": [
     { "type": "text", "id": "image", "label": "Image asset filename", "info": "e.g. bb-panel-1.jpg (in assets/)" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "info": "Describe the image for screen readers. Leave blank if decorative (the heading already conveys the meaning)." },
     { "type": "select", "id": "image_side", "label": "Image side", "options": [ {"value":"left","label":"Left"}, {"value":"right","label":"Right"} ], "default": "left" },
     { "type": "select", "id": "scheme", "label": "Content background", "options": [ {"value":"cream","label":"Cream"}, {"value":"green","label":"Green"}, {"value":"white","label":"White"} ], "default": "cream" },
     { "type": "text", "id": "focal", "label": "Image focal point (CSS object-position)", "default": "center" },

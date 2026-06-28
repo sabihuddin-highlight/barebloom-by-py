@@ -5,6 +5,9 @@ reference/frames/
 reference/frames_home/
 reference/frames_pdp/
 
+# Internal assistant scratch notes (contain secrets + stale context — never ship)
+.project-memory/
+
 # Dependencies / noise
 node_modules/
 *.log

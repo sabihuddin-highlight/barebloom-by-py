@@ -10,7 +10,7 @@
   /* Panel */
   .goop-nav__panel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 1px solid var(--goop-line, #e5e5e5); box-shadow: 0 10px 40px rgba(0,0,0,.08); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .24s ease, transform .24s ease, visibility .24s; }
   .goop-nav__item:hover .goop-nav__panel,
-  .goop-nav__item:focus-within .goop-nav__panel { opacity: 1; visibility: visible; transform: translateY(0); }
+  .goop-nav__item.is-open .goop-nav__panel { opacity: 1; visibility: visible; transform: translateY(0); }
   .goop-nav__panel-inner { display: grid; grid-template-columns: repeat(4, 1fr) 1.4fr; gap: 3rem; max-width: var(--page-width, 1400px); margin: 0 auto; padding: 4rem 2rem; }
   .goop-nav__col-title { font-family: var(--goop-sans, Inter), sans-serif; text-transform: lowercase; letter-spacing: 0.12em; font-size: 1.1rem; font-weight: 600; color: var(--goop-ink, #171717); margin: 0 0 1.4rem; }
   .goop-nav__sublist { list-style: none; margin: 0; padding: 0; }
@@ -23,6 +23,9 @@
   .goop-nav__tile-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
   .goop-nav__tile:hover .goop-nav__tile-img img { transform: scale(1.04); }
   .goop-nav__tile-cap { font-family: var(--goop-display, Georgia), serif; font-style: italic; text-transform: lowercase; font-size: 1.5rem; color: var(--goop-ink, #171717); margin-top: 1rem; display: block; }
+  .goop-nav__panel-foot { border-top: 1px solid var(--goop-line, #e5e5e5); }
+  .goop-nav__shopall { display: block; max-width: var(--page-width, 1400px); margin: 0 auto; padding: 1.2rem 2rem; font-family: var(--goop-sans, Inter), sans-serif; text-transform: lowercase; letter-spacing: 0.04em; font-size: 1.35rem; color: var(--goop-ink, #171717); }
+  .goop-nav__shopall:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* Mobile: hide mega panels, horizontal scroll of links */
   @media (max-width: 989px) {
@@ -36,8 +39,8 @@
 <nav class="goop-nav" aria-label="Primary">
   <ul class="goop-nav__bar">
     <li class="goop-nav__item">
-      <a class="goop-nav__link" href="{{ section.settings.shop_link | default: '/collections/all' }}" aria-haspopup="true">shop</a>
-      <div class="goop-nav__panel">
+      <button type="button" class="goop-nav__link" aria-expanded="false" aria-controls="goop-shop-panel" aria-haspopup="true">shop</button>
+      <div class="goop-nav__panel" id="goop-shop-panel">
         <div class="goop-nav__panel-inner">
           <div>
             <p class="goop-nav__col-title">hair</p>
@@ -79,14 +82,17 @@
           </div>
           <div class="goop-nav__featured">
             <a class="goop-nav__tile" href="/collections/all">
-              <span class="goop-nav__tile-img"><img src="{{ 'goop-cat-beauty-v3.jpg' | asset_url }}" alt="shop beauty" loading="lazy"></span>
+              <span class="goop-nav__tile-img"><img src="{{ 'goop-cat-beauty-v3.jpg' | asset_url }}" alt="" loading="lazy"></span>
               <span class="goop-nav__tile-cap">the moisture edit</span>
             </a>
             <a class="goop-nav__tile" href="/collections/all">
-              <span class="goop-nav__tile-img"><img src="{{ 'goop-cat-gwyn-v3.jpg' | asset_url }}" alt="shop gwyn" loading="lazy"></span>
+              <span class="goop-nav__tile-img"><img src="{{ 'goop-cat-gwyn-v3.jpg' | asset_url }}" alt="" loading="lazy"></span>
               <span class="goop-nav__tile-cap">the summer hair reset</span>
             </a>
           </div>
+        </div>
+        <div class="goop-nav__panel-foot">
+          <a class="goop-nav__shopall" href="{{ section.settings.shop_link | default: '/collections/all' }}">shop all &rarr;</a>
         </div>
       </div>
     </li>
@@ -97,9 +103,11 @@
   </ul>
 </nav>
 
+<script src="{{ 'barebloom-mega-nav.js' | asset_url }}" defer="defer"></script>
+
 {% schema %}
 {
-  "name": "Goop mega nav",
+  "name": "BAREBLOOM mega nav",
   "settings": [
     { "type": "url", "id": "shop_link", "label": "Shop link" }
   ],

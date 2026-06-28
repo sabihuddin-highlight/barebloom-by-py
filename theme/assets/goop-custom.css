@@ -1,7 +1,7 @@
 /* ============================================================
-   goop-style clone — editorial serif system over Dawn
-   Matched from reference walkthrough.
-   Wordmark/display: Playfair Display · UI & body: Newsreader
+   BAREBLOOM custom design system over Dawn
+   Wordmark: Bodoni Moda · Headlines: Cormorant Garamond · UI & body: Inter
+   (.goop-* class names / --goop-* vars are legacy internal names, kept for scope)
    ============================================================ */
 
 :root {
@@ -235,24 +235,6 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4,
   color: var(--goop-muted);
 }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
-.footer { border-top: 1px solid var(--goop-line); background: var(--goop-white); }
-.footer-block__heading {
-  font-family: var(--goop-serif) !important;
-  text-transform: lowercase;
-  letter-spacing: 0.02em;
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-.footer__list-social .list-social,
-.footer-block__details-content a,
-.copyright__content {
-  font-family: var(--goop-serif) !important;
-  text-transform: lowercase;
-}
-
 /* Drawers (cart / mega-menu) keep serif */
 .drawer__inner, .cart-drawer, .menu-drawer {
   font-family: var(--goop-serif);
@@ -376,7 +358,11 @@ fieldset.product-form__input legend {
    url() is relative to this stylesheet -> same /assets CDN dir.
    ============================================================ */
 
-/* Hero (image-banner) */
+/* Hero (image-banner)
+   NOTE: the hero image is intentionally set HERE via CSS, NOT via index.json's
+   image-banner "image" setting. Do not set the hero image in the theme editor.
+   When replacing the photo, bump the filename (bb-hero-v2.jpg, ...) because the
+   static url() in this stylesheet is CDN-cached. */
 .template-index [id$="__hero"] .banner__media {
   background-image: url('bb-hero.jpg');
   background-size: cover;
@@ -393,35 +379,6 @@ fieldset.product-form__input legend {
   width: 100%;
   padding-bottom: 125%;            /* portrait default */
 }
-
-/* Category features: gwyn / goop beauty (portrait) */
-.template-index [id$="__categories"] .goop-mc-col-1 .goop-mc-media {
-  background-image: url('goop-cat-gwyn-v3.jpg');
-}
-.template-index [id$="__categories"] .goop-mc-col-2 .goop-mc-media {
-  background-image: url('goop-cat-beauty-v3.jpg');
-}
-
-/* Editorial tiles: from our editors (landscape) */
-.template-index [id$="__the_edit"] .goop-mc-media { padding-bottom: 66%; }
-.template-index [id$="__the_edit"] .goop-mc-col-1 .goop-mc-media {
-  background-image: url('goop-edit-skincare-v3.jpg');
-}
-.template-index [id$="__the_edit"] .goop-mc-col-2 .goop-mc-media {
-  background-image: url('goop-edit-style-v3.jpg');
-}
-.template-index [id$="__the_edit"] .goop-mc-col-3 .goop-mc-media {
-  background-image: url('goop-edit-wellness-v3.jpg');
-}
-
-/* Podcast (image-with-text) */
-.template-index [id$="__podcast"] .image-with-text__media {
-  background-image: url('goop-podcast-v3.jpg');
-  background-size: cover;
-  background-position: center;
-}
-.template-index [id$="__podcast"] .image-with-text__media .placeholder-svg,
-.template-index [id$="__podcast"] .image-with-text__media svg { display: none !important; }
 
 /* ============================================================
    CART DRAWER — free shipping progress bar
@@ -524,8 +481,7 @@ fieldset.product-form__input legend {
 /* tighten section vertical rhythm a touch */
 .image-with-text__heading { font-family: var(--goop-display) !important; text-transform: lowercase; }
 .image-with-text__text { font-family: var(--goop-serif); color: var(--goop-muted); }
-.newsletter-form__field-wrapper input,
-.footer__list input {
+.newsletter-form__field-wrapper input {
   font-family: var(--goop-serif);
   border-radius: 0;
 }
@@ -548,9 +504,6 @@ fieldset.product-form__input legend {
 .template-index [id$="__hero"] .banner__content {
   align-items: flex-end;
   padding-bottom: 9rem;
-}
-.template-index [id$="__hero"] .banner__heading {
-  font-weight: 500;
 }
 
 /* Quickshop pill: blurred translucent, like goop */
@@ -672,6 +625,10 @@ fieldset.product-form__input legend {
   .card .media img,
   .button { transition: none !important; }
   .card-wrapper:hover .card__media img { transform: none; }
+  .goop-nav__tile-img img,
+  .goop-nav__panel,
+  .gpg-media img,
+  .gpg-quick { transition: none !important; transform: none !important; }
 }
 
 /* ============================================================
@@ -687,11 +644,6 @@ fieldset.product-form__input legend {
   border: none !important;
   min-width: 15rem;
   letter-spacing: 0.06em;
-}
-.template-index [id$="__hero"] .button:hover,
-.banner .button:hover {
-  background: var(--goop-ink) !important;
-  color: #ffffff !important;
 }
 /* Any white secondary button keeps dark text (prevents white-on-white elsewhere) */
 .button:not(.button--primary) { color: var(--goop-ink); }
@@ -720,23 +672,6 @@ fieldset.product-form__input legend {
   font-weight: 500;
   opacity: 1;
 }
-
-/* [SHOULD] Footer hierarchy — clearer headings, comfortable links */
-.footer__content-top { padding-bottom: 4rem; }
-.footer-block__heading {
-  margin-bottom: 1.6rem;
-  color: var(--goop-ink);
-}
-.footer-block__details-content .list-menu__item,
-.footer__list a {
-  font-family: var(--goop-sans) !important;
-  font-size: 1.35rem;
-  color: #525252;
-  line-height: 2.1;
-}
-.footer-block__details-content .list-menu__item:hover,
-.footer__list a:hover { color: var(--goop-ink); }
-.footer .copyright__content { color: #737373; font-size: 1.2rem; }
 
 /* [SHOULD][A11Y] Visible, consistent keyboard focus everywhere */
 a:focus-visible,
@@ -816,25 +751,13 @@ main .shopify-section--main-404 .title,
 .newsletter-form__field-wrapper .field__input { min-height: 4.6rem; }
 .newsletter-form__button { min-height: 4.6rem; }
 
-/* Footer — brand block + columns hierarchy */
-.footer-block--newsletter .footer-block__heading {
-  font-family: var(--goop-display) !important;
-  font-style: italic;
-  text-transform: lowercase;
-  font-size: 2rem;
-  font-weight: 300;
-}
-.footer__follow-on-shop,
-.footer__list-social { margin-top: 1.2rem; }
-.footer-block__details-content { font-family: var(--goop-sans) !important; }
-
 /* Announcement bar links inherit, stay readable on black */
 .announcement-bar a,
 .announcement-bar__link { color: #fff; }
 .announcement-bar a:hover { opacity: 0.8; }
 
 /* Sale price = red, original struck-through grey (brief) */
-.price--on-sale .price-item--regular { color: #a3a3a3; text-decoration: line-through; }
+.price--on-sale .price-item--regular { color: #757575; text-decoration: line-through; }
 .price--on-sale .price-item--sale { color: var(--goop-sale); }
 
 /* Cart drawer checkout = primary ink button (clear final CTA) */

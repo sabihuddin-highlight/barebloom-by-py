@@ -1,3 +1,9 @@
+> **SUPERSEDED — pre-BAREBLOOM rebrand (2026-06-25).** This review describes the earlier goop-style
+> homepage and references screenshots under `scratchpad/review/` that no longer exist in the repo. It
+> does not reflect the current single-product "BAREBLOOM by PY" store. The live homepage
+> (`theme/templates/index.json`) is now: hero (image-banner) → value props (goop-value-props) →
+> product spotlight + two feature panels (barebloom-feature). Kept for historical context only.
+
 # Design Review: goop-style homepage
 
 Reviewed against: client development brief (Cormorant + Inter, quiet-luxury)

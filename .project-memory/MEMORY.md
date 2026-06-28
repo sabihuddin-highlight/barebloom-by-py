@@ -1,1 +1,0 @@
-- [Goop Shopify clone project](goop-clone-project.md) — store, theme IDs, build approach, goop design system

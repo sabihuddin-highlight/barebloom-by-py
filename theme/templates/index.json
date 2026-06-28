@@ -3,6 +3,20 @@
     "hero": {
       "type": "image-banner",
       "blocks": {
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "the summer hair reset",
+            "text_style": "subtitle"
+          }
+        },
+        "caption": {
+          "type": "heading",
+          "settings": {
+            "heading": "cleanse, nourish, shine.",
+            "heading_size": "h0"
+          }
+        },
         "button": {
           "type": "buttons",
           "settings": {
@@ -15,9 +29,9 @@
           }
         }
       },
-      "block_order": ["button"],
+      "block_order": ["text", "caption", "button"],
       "settings": {
-        "image_overlay_opacity": 0,
+        "image_overlay_opacity": 10,
         "image_height": "large",
         "desktop_content_position": "bottom-center",
         "show_text_box": false,
@@ -68,8 +82,8 @@
         "image": "bb-panel-2.jpg",
         "image_side": "left",
         "scheme": "green",
-        "focal": "center top",
-        "fit": "cover",
+        "focal": "center",
+        "fit": "contain",
         "eyebrow": "the wash ritual",
         "heading": "moisture, morning to night.",
         "text": "Creamy, sulfate-free, and color-safe — the everyday wash your hair will drink up.",
@@ -81,17 +95,17 @@
     "feature_wellness": {
       "type": "barebloom-feature",
       "settings": {
-        "image": "bb-panel-1.jpg",
-        "image_side": "right",
-        "scheme": "cream",
+        "image": "bb-panel-3.jpg",
+        "image_side": "left",
+        "scheme": "green",
         "focal": "center",
-        "fit": "cover",
-        "eyebrow": "the summer hair reset",
-        "heading": "cleanse, nourish, shine.",
-        "text": "Made for sun, salt, and long bright days.",
+        "fit": "contain",
+        "eyebrow": "summer '26",
+        "heading": "made for sun & salt.",
+        "text": "Our milk protein + aloe formula keeps hair cool, soft, and shining all season long.",
         "button_label": "shop now",
         "button_link": "/collections/all",
-        "min_height": 640
+        "min_height": 680
       }
     }
   },

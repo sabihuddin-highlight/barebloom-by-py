@@ -378,11 +378,9 @@ fieldset.product-form__input legend {
 
 /* Hero (image-banner) */
 .template-index [id$="__hero"] .banner__media {
-  background-image: url('bb-panel-3.jpg');
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-color: #4c6325;
+  background-image: url('bb-hero.jpg');
+  background-size: cover;
+  background-position: center 40%;
 }
 .template-index [id$="__hero"] .banner__media .placeholder-svg,
 .template-index [id$="__hero"] .banner__media svg { display: none !important; }

@@ -9,24 +9,24 @@
           "type": "column",
           "settings": {
             "title": "shop",
-            "labels": "new arrivals, beauty, wellness, home, sale",
-            "links": "/collections/all, /collections/all, /collections/all, /collections/all, /collections/all"
+            "labels": "moisture shampoo, shop all",
+            "links": "/collections/all, /collections/all"
           }
         },
         "company": {
           "type": "column",
           "settings": {
-            "title": "company",
-            "labels": "about barebloom, our story, sustainability, stockists",
-            "links": "/collections/all, /collections/all, /collections/all, /collections/all"
+            "title": "about",
+            "labels": "our story, ingredients, sustainability",
+            "links": "/collections/all, /collections/all, /collections/all"
           }
         },
         "help": {
           "type": "column",
           "settings": {
             "title": "help",
-            "labels": "shipping & returns, search, my account, contact",
-            "links": "/collections/all, /search, /account, /collections/all"
+            "labels": "shipping & returns, contact, my account",
+            "links": "/collections/all, /collections/all, /account"
           }
         }
       },

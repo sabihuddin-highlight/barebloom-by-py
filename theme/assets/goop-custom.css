@@ -884,3 +884,93 @@ main .shopify-section--main-404 .title,
 .goop-nav__link:hover,
 .goop-nav__sublist a:hover { text-decoration-color: var(--bb-green); }
 
+/* ============================================================
+   CUSTOMER ACCOUNT PAGES (Classic accounts) — BAREBLOOM brand
+   Applies to login / register / account / addresses / orders.
+   ============================================================ */
+.customer {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 8vw, 9rem) 2rem;
+}
+.customer.account,
+.customer.addresses,
+.customer.order { max-width: 96rem; }
+
+.customer h1,
+.customer h2 {
+  font-family: var(--goop-display) !important;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  font-size: clamp(3rem, 4vw, 4.4rem);
+  text-align: center;
+  margin-bottom: 1.2rem;
+}
+.customer__title { text-align: center; }
+.customer > p,
+.customer .customer__subtext,
+.customer p.center {
+  font-family: var(--goop-sans);
+  color: #6f6f6f;
+  text-align: center;
+  font-size: 1.45rem;
+  margin-bottom: 2.6rem;
+}
+
+/* form fields */
+.customer .field,
+.customer .form__field { margin-bottom: 1.4rem; }
+.customer .field__input,
+.customer input[type="email"],
+.customer input[type="password"],
+.customer input[type="text"],
+.customer input[type="tel"],
+.customer select {
+  font-family: var(--goop-sans);
+  border: 1px solid var(--goop-line);
+  border-radius: 0;
+  min-height: 5rem;
+  font-size: 1.5rem;
+  background: #fff;
+}
+.customer .field__input:focus,
+.customer input:focus { border-color: var(--goop-ink); box-shadow: none; outline: none; }
+.customer .field__label { font-family: var(--goop-sans); color: #8a8a8a; }
+
+/* buttons -> ink pill, full width on auth forms */
+.customer button,
+.customer .button {
+  font-family: var(--goop-sans) !important;
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+  border-radius: 100px;
+  min-height: 5rem;
+  background: var(--goop-ink);
+  color: #fff;
+}
+.customer.login button,
+.customer.register button,
+.customer.activate button,
+.customer.reset button { width: 100%; }
+.customer button:hover,
+.customer .button:hover { background: var(--bb-green); }
+
+/* links -> green accent */
+.customer a {
+  font-family: var(--goop-sans);
+  color: var(--bb-green);
+  text-underline-offset: 3px;
+}
+.customer a:hover { color: var(--bb-green-deep); }
+
+/* divider + shop-login on login page */
+.customer .login__divider,
+.customer .login__or { color: #b0b0b0; font-family: var(--goop-sans); }
+
+/* account dashboard tidy */
+.account .account-link,
+.customer table { font-family: var(--goop-sans); }
+.customer table th { text-transform: lowercase; letter-spacing: 0.04em; }
+

@@ -3,25 +3,11 @@
     "hero": {
       "type": "image-banner",
       "blocks": {
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "the summer hair reset",
-            "text_style": "subtitle"
-          }
-        },
-        "caption": {
-          "type": "heading",
-          "settings": {
-            "heading": "cleanse, nourish, shine.",
-            "heading_size": "h0"
-          }
-        },
         "button": {
           "type": "buttons",
           "settings": {
             "button_label_1": "shop now",
-            "button_link_1": "shopify://collections/all",
+            "button_link_1": "/collections/all",
             "button_style_secondary_1": true,
             "button_label_2": "",
             "button_link_2": "",
@@ -29,9 +15,9 @@
           }
         }
       },
-      "block_order": ["text", "caption", "button"],
+      "block_order": ["button"],
       "settings": {
-        "image_overlay_opacity": 10,
+        "image_overlay_opacity": 0,
         "image_height": "large",
         "desktop_content_position": "bottom-center",
         "show_text_box": false,
@@ -43,27 +29,37 @@
         "show_text_below": false
       }
     },
-    "new_arrivals": {
-      "type": "goop-product-grid",
+    "valueprops": {
+      "type": "goop-value-props",
       "blocks": {
-        "n1": { "type": "product", "settings": { "image": "bb-product.jpg", "vendor": "barebloom by py", "title": "Moisture Shampoo", "price": "$32", "badge": "new" } },
-        "n2": { "type": "product", "settings": { "image": "p-cream.jpg", "vendor": "barebloom beauty", "title": "Overnight Restore Cream", "price": "$72" } },
-        "n3": { "type": "product", "settings": { "image": "p-oil.jpg", "vendor": "barebloom beauty", "title": "Nourishing Facial Oil", "price": "$58", "badge": "new" } },
-        "n4": { "type": "product", "settings": { "image": "p-perfume.jpg", "vendor": "barebloom beauty", "title": "Eau de Parfum", "price": "$135" } },
-        "n5": { "type": "product", "settings": { "image": "p-lipbalm.jpg", "vendor": "barebloom beauty", "title": "Hydrating Lip Balm", "price": "$28" } },
-        "n6": { "type": "product", "settings": { "image": "p-bathsoak.jpg", "vendor": "barebloom body", "title": "Mineral Bath Soak", "price": "$42" } },
-        "n7": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "barebloom home", "title": "Ceramic Diffuser", "price": "$88" } },
-        "n8": { "type": "product", "settings": { "image": "p-candle.jpg", "vendor": "barebloom home", "title": "Signature Scented Candle", "price": "$72" } }
+        "v1": { "type": "item", "settings": { "title": "free shipping", "text": "on all orders over $50" } },
+        "v2": { "type": "item", "settings": { "title": "easy returns", "text": "30 days, no questions asked" } },
+        "v3": { "type": "item", "settings": { "title": "sulfate-free", "text": "gentle, color-safe formula" } },
+        "v4": { "type": "item", "settings": { "title": "clean & tested", "text": "milk protein + aloe" } }
       },
-      "block_order": ["n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"],
+      "block_order": ["v1", "v2", "v3", "v4"],
       "settings": {
-        "title": "new arrivals",
-        "link_label": "shop now",
-        "link": "/collections/all",
-        "columns": 4,
         "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
+        "show_top_border": true,
+        "show_bottom_border": true,
+        "padding_top": 32,
+        "padding_bottom": 32
+      }
+    },
+    "product_spotlight": {
+      "type": "barebloom-feature",
+      "settings": {
+        "image": "bb-product.jpg",
+        "image_side": "right",
+        "scheme": "cream",
+        "focal": "center",
+        "fit": "contain",
+        "eyebrow": "the moisture shampoo · $32",
+        "heading": "milk protein + aloe.",
+        "text": "A professional, sulfate-free formula that gently cleanses while helping protect color — for hair left soft, smooth, and healthy-looking. 300 ml / 10.1 fl. oz.",
+        "button_label": "add to bag",
+        "button_link": "/collections/all",
+        "min_height": 620
       }
     },
     "feature_beauty": {
@@ -76,116 +72,34 @@
         "fit": "cover",
         "eyebrow": "the wash ritual",
         "heading": "moisture, morning to night.",
-        "text": "A creamy, sulfate-free duo that gently cleanses and protects color — for soft, healthy-looking hair.",
-        "button_label": "shop the set",
+        "text": "Creamy, sulfate-free, and color-safe — the everyday wash your hair will drink up.",
+        "button_label": "shop now",
         "button_link": "/collections/all",
         "min_height": 660
-      }
-    },
-    "categories": {
-      "type": "multicolumn",
-      "blocks": {
-        "c1": {
-          "type": "column",
-          "settings": {
-            "title": "the beauty shop",
-            "text": "<p>clean, effective formulas for every day.</p>",
-            "link_label": "shop beauty",
-            "link": "shopify://collections/all"
-          }
-        },
-        "c2": {
-          "type": "column",
-          "settings": {
-            "title": "the wellness shop",
-            "text": "<p>supplements and rituals to feel your best.</p>",
-            "link_label": "shop wellness",
-            "link": "shopify://collections/all"
-          }
-        }
-      },
-      "block_order": ["c1", "c2"],
-      "settings": {
-        "title": "",
-        "heading_size": "h2",
-        "image_width": "full",
-        "image_ratio": "portrait",
-        "columns_desktop": 2,
-        "column_alignment": "center",
-        "background_style": "none",
-        "button_label": "",
-        "button_link": "",
-        "color_scheme": "scheme-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": false,
-        "padding_top": 24,
-        "padding_bottom": 48
       }
     },
     "feature_wellness": {
       "type": "barebloom-feature",
       "settings": {
-        "image": "bb-panel-3.jpg",
+        "image": "bb-panel-1.jpg",
         "image_side": "right",
         "scheme": "cream",
         "focal": "center",
-        "fit": "contain",
-        "eyebrow": "summer '26",
-        "heading": "keep your cool.",
-        "text": "Our milk protein + aloe formula, made for sun, salt, and long bright days.",
+        "fit": "cover",
+        "eyebrow": "the summer hair reset",
+        "heading": "cleanse, nourish, shine.",
+        "text": "Made for sun, salt, and long bright days.",
         "button_label": "shop now",
         "button_link": "/collections/all",
-        "min_height": 700
-      }
-    },
-    "bestsellers": {
-      "type": "goop-product-grid",
-      "blocks": {
-        "b1": { "type": "product", "settings": { "image": "p-multivitamin.jpg", "vendor": "barebloom wellness", "title": "The Daily Multivitamin", "price": "$55", "badge": "bestseller" } },
-        "b2": { "type": "product", "settings": { "image": "p-sleep.jpg", "vendor": "barebloom wellness", "title": "Deep Sleep Support", "price": "$45" } },
-        "b3": { "type": "product", "settings": { "image": "p-adaptogen.jpg", "vendor": "barebloom wellness", "title": "Calm Adaptogen Powder", "price": "$60" } },
-        "b4": { "type": "product", "settings": { "image": "p-lipbalm.jpg", "vendor": "barebloom beauty", "title": "Hydrating Lip Balm", "price": "$28" } },
-        "b5": { "type": "product", "settings": { "image": "p-mask.jpg", "vendor": "barebloom", "title": "Pure Silk Sleep Mask", "price": "$38" } },
-        "b6": { "type": "product", "settings": { "image": "p-bathsoak.jpg", "vendor": "barebloom wellness", "title": "Mineral Bath Soak", "price": "$42", "compare_at": "$52" } },
-        "b7": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "barebloom home", "title": "Ceramic Diffuser", "price": "$88" } },
-        "b8": { "type": "product", "settings": { "image": "p-blanket.jpg", "vendor": "barebloom home", "title": "Washed Linen Throw", "price": "$165" } }
-      },
-      "block_order": ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
-      "settings": {
-        "title": "the bestsellers edit",
-        "link_label": "shop all",
-        "link": "/collections/all",
-        "columns": 4,
-        "color_scheme": "scheme-1",
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    },
-    "valueprops": {
-      "type": "goop-value-props",
-      "blocks": {
-        "v1": { "type": "item", "settings": { "title": "free shipping", "text": "on all orders over $50" } },
-        "v2": { "type": "item", "settings": { "title": "easy returns", "text": "30 days, no questions asked" } },
-        "v3": { "type": "item", "settings": { "title": "secure checkout", "text": "encrypted & protected" } },
-        "v4": { "type": "item", "settings": { "title": "clean & tested", "text": "we vet every ingredient" } }
-      },
-      "block_order": ["v1", "v2", "v3", "v4"],
-      "settings": {
-        "color_scheme": "scheme-1",
-        "show_top_border": true,
-        "show_bottom_border": true,
-        "padding_top": 32,
-        "padding_bottom": 32
+        "min_height": 640
       }
     }
   },
   "order": [
     "hero",
     "valueprops",
-    "new_arrivals",
+    "product_spotlight",
     "feature_beauty",
-    "categories",
-    "feature_wellness",
-    "bestsellers"
+    "feature_wellness"
   ]
 }

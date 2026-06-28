@@ -11,20 +11,9 @@
     "placeholder-grid": {
       "type": "goop-product-grid",
       "blocks": {
-        "c1": { "type": "product", "settings": { "image": "p-serum.jpg", "vendor": "barebloom beauty", "title": "Vitamin C Glow Serum", "price": "$98", "compare_at": "$120", "badge": "new" } },
-        "c2": { "type": "product", "settings": { "image": "p-cream.jpg", "vendor": "barebloom beauty", "title": "Overnight Restore Cream", "price": "$72" } },
-        "c3": { "type": "product", "settings": { "image": "p-oil.jpg", "vendor": "barebloom beauty", "title": "Nourishing Facial Oil", "price": "$58", "badge": "new" } },
-        "c4": { "type": "product", "settings": { "image": "p-perfume.jpg", "vendor": "barebloom beauty", "title": "Eau de Parfum", "price": "$135" } },
-        "c5": { "type": "product", "settings": { "image": "p-lipbalm.jpg", "vendor": "barebloom beauty", "title": "Hydrating Lip Balm", "price": "$28" } },
-        "c6": { "type": "product", "settings": { "image": "p-bathsoak.jpg", "vendor": "barebloom body", "title": "Mineral Bath Soak", "price": "$42" } },
-        "c7": { "type": "product", "settings": { "image": "p-sleep.jpg", "vendor": "barebloom wellness", "title": "Deep Sleep Support", "price": "$45" } },
-        "c8": { "type": "product", "settings": { "image": "p-candle.jpg", "vendor": "barebloom home", "title": "Signature Scented Candle", "price": "$72" } },
-        "c9": { "type": "product", "settings": { "image": "p-multivitamin.jpg", "vendor": "barebloom wellness", "title": "The Daily Multivitamin", "price": "$55", "badge": "bestseller" } },
-        "c10": { "type": "product", "settings": { "image": "p-adaptogen.jpg", "vendor": "barebloom wellness", "title": "Calm Adaptogen Powder", "price": "$60" } },
-        "c11": { "type": "product", "settings": { "image": "p-diffuser.jpg", "vendor": "barebloom home", "title": "Ceramic Diffuser", "price": "$88" } },
-        "c12": { "type": "product", "settings": { "image": "p-blanket.jpg", "vendor": "barebloom home", "title": "Washed Linen Throw", "price": "$165" } }
+        "c1": { "type": "product", "settings": { "image": "bb-product.jpg", "vendor": "barebloom by py", "title": "Moisture Shampoo", "price": "$32", "badge": "new" } }
       },
-      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8", "c9", "c10", "c11", "c12"],
+      "block_order": ["c1"],
       "settings": {
         "title": "",
         "link_label": "",

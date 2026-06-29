@@ -21,6 +21,21 @@
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     {{ 'goop-custom.css' | asset_url | stylesheet_tag }}
 
+    {%- comment -%} Critical inline CSS: paint the homepage header as a transparent hero overlay from the
+      first frame, so it never flashes the solid white bar before goop-custom.css applies. {%- endcomment -%}
+    <style>
+      .template-index .section-header:not(.scrolled-past-header){position:absolute;top:0;left:0;right:0;z-index:6;}
+      .template-index .section-header:not(.scrolled-past-header) .header-wrapper,
+      .template-index .section-header:not(.scrolled-past-header) .header{background:transparent !important;border-bottom:0 !important;box-shadow:none !important;}
+      .template-index .section-header:not(.scrolled-past-header) .header,
+      .template-index .section-header:not(.scrolled-past-header) .header a,
+      .template-index .section-header:not(.scrolled-past-header) .header__heading-link .h2,
+      .template-index .section-header:not(.scrolled-past-header) .header__icon,
+      .template-index .section-header:not(.scrolled-past-header) .header__icon .icon,
+      .template-index .section-header:not(.scrolled-past-header) .header .icon,
+      .template-index .section-header:not(.scrolled-past-header) summary{color:#fff !important;}
+    </style>
+
     <title>
       {{ page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}

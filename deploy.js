@@ -20,18 +20,14 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'templates/product.json',            // PDP: leftover apparel copy -> shampoo copy
-  'layout/theme.liquid',               // theme-color + homepage hero preload
-  'sections/image-banner.liquid',      // hero heading is now the page <h1>
-  'sections/header.liquid',            // Organization JSON-LD: drop empty sameAs entries
-  'assets/goop-custom.css',            // hero bg -> optimized bb-hero-v2.jpg
-  'assets/bb-hero-v2.jpg',             // optimized hero (1.1MB -> 591KB), binary asset
+  'templates/product.json',            // PDP: removed empty "you may also like" for single-product
+  'templates/index.json',              // homepage CTAs now point to the product PDP
+  'sections/footer-group.json',        // footer "moisture shampoo" link -> the product
+  'assets/goop-custom.css',            // fix: mobile wordmark wrapping to two lines
 ];
 
 // Assets removed -> DELETE from the live theme too.
-const DELETE_KEYS = [
-  'assets/bb-hero.jpg',                // replaced by the optimized v2
-];
+const DELETE_KEYS = [];
 
 const base = `https://${STORE}/admin/api/${API}/themes/${THEME}/assets.json`;
 const headers = { 'X-Shopify-Access-Token': TOKEN, 'Content-Type': 'application/json' };

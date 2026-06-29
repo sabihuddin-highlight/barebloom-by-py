@@ -932,3 +932,9 @@ main .shopify-section--main-404 .title,
   pointer-events: none;
 }
 
+/* Keep the BAREBLOOM wordmark on one line on mobile (was wrapping to two) */
+@media (max-width: 749px) {
+  .header__heading-link .h2,
+  .header__heading-logo { font-size: 1.8rem !important; letter-spacing: 0.08em; white-space: nowrap; }
+}
+

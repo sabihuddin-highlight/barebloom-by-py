@@ -8,8 +8,11 @@ reference/frames_pdp/
 # Internal assistant scratch notes (contain secrets + stale context — never ship)
 .project-memory/
 
-# Dependencies / noise
+# Local QA tooling (Playwright) + screenshots
 node_modules/
+package.json
+package-lock.json
+scratch-shots/
 *.log
 .DS_Store
 Thumbs.db

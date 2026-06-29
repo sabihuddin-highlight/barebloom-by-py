@@ -10,7 +10,7 @@
           "settings": {
             "title": "shop",
             "labels": "moisture shampoo, shop all",
-            "links": "/collections/all, /collections/all"
+            "links": "/products/moisture-shampoo, /collections/all"
           }
         },
         "company": {

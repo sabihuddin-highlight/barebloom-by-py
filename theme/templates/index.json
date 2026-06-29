@@ -21,7 +21,7 @@
           "type": "buttons",
           "settings": {
             "button_label_1": "shop now",
-            "button_link_1": "/collections/all",
+            "button_link_1": "/products/moisture-shampoo",
             "button_style_secondary_1": true,
             "button_label_2": "",
             "button_link_2": "",
@@ -72,8 +72,8 @@
         "heading": "milk protein + aloe.",
         "text": "A professional, sulfate-free formula that gently cleanses while helping protect color — for hair left soft, smooth, and healthy-looking. 300 ml / 10.1 fl. oz.",
         "specs": "milk protein · aloe · sulfate-free",
-        "button_label": "add to bag",
-        "button_link": "/collections/all",
+        "button_label": "shop now",
+        "button_link": "/products/moisture-shampoo",
         "min_height": 540
       }
     },
@@ -91,7 +91,7 @@
         "text": "Creamy, sulfate-free, and color-safe — the everyday wash your hair will drink up.",
         "specs": "creamy · color-safe · gentle",
         "button_label": "shop now",
-        "button_link": "/collections/all",
+        "button_link": "/products/moisture-shampoo",
         "min_height": 660
       }
     },
@@ -109,7 +109,7 @@
         "text": "Our milk protein + aloe formula keeps hair cool, soft, and shining all season long.",
         "specs": "cooling · weightless · color-safe",
         "button_label": "shop now",
-        "button_link": "/collections/all",
+        "button_link": "/products/moisture-shampoo",
         "min_height": 680
       }
     }

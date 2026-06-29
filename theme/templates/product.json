@@ -39,8 +39,8 @@
         "tab_fit": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "fit & care",
-            "content": "<p>Designed for an effortless, modern fit. Follow the care label to keep it looking its best.</p>",
+            "heading": "how to use",
+            "content": "<p>Massage a coin-sized amount into wet hair, lather, then rinse thoroughly. Follow with conditioner. Use 3–4 times a week for soft, hydrated, color-safe hair.</p>",
             "icon": "none"
           }
         },
@@ -56,7 +56,7 @@
           "type": "collapsible_tab",
           "settings": {
             "heading": "return policy",
-            "content": "<p>Returns are accepted within 30 days from the date of delivery. Items must be returned unused, with tags, in their original packaging.</p>",
+            "content": "<p>Returns are accepted within 30 days of delivery. Items must be unopened and in their original packaging.</p>",
             "icon": "none"
           }
         },

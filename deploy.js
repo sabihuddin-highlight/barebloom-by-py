@@ -20,22 +20,34 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'layout/theme.liquid',               // inline critical CSS: kill the header flash on load
+  'templates/product.json',            // PDP: leftover apparel copy -> shampoo copy
+  'layout/theme.liquid',               // theme-color + homepage hero preload
+  'sections/image-banner.liquid',      // hero heading is now the page <h1>
+  'sections/header.liquid',            // Organization JSON-LD: drop empty sameAs entries
+  'assets/goop-custom.css',            // hero bg -> optimized bb-hero-v2.jpg
+  'assets/bb-hero-v2.jpg',             // optimized hero (1.1MB -> 591KB), binary asset
 ];
 
 // Assets removed -> DELETE from the live theme too.
-const DELETE_KEYS = [];
+const DELETE_KEYS = [
+  'assets/bb-hero.jpg',                // replaced by the optimized v2
+];
 
 const base = `https://${STORE}/admin/api/${API}/themes/${THEME}/assets.json`;
 const headers = { 'X-Shopify-Access-Token': TOKEN, 'Content-Type': 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const BINARY_RE = /\.(jpe?g|png|webp|gif|ico|woff2?|mp4|mov)$/i; // svg is text
+
 async function putAsset(key) {
   const file = path.join('theme', key);
   if (!fs.existsSync(file)) throw new Error(`missing local file: ${file}`);
-  const value = fs.readFileSync(file, 'utf8');
-  if (DRY) return console.log(`  [dry] PUT    ${key} (${value.length} bytes)`);
-  const res = await fetch(base, { method: 'PUT', headers, body: JSON.stringify({ asset: { key, value } }) });
+  const isBinary = BINARY_RE.test(key);
+  const body = isBinary
+    ? { asset: { key, attachment: fs.readFileSync(file).toString('base64') } }
+    : { asset: { key, value: fs.readFileSync(file, 'utf8') } };
+  if (DRY) return console.log(`  [dry] PUT    ${key} (${isBinary ? 'binary' : 'text'})`);
+  const res = await fetch(base, { method: 'PUT', headers, body: JSON.stringify(body) });
   if (!res.ok) throw new Error(`PUT ${key} -> ${res.status} ${await res.text()}`);
   console.log(`  PUT    ${key}  ✓`);
 }

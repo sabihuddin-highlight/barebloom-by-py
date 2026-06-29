@@ -358,7 +358,7 @@ fieldset.product-form__input legend {
    When replacing the photo, bump the filename (bb-hero-v2.jpg, ...) because the
    static url() in this stylesheet is CDN-cached. */
 .template-index [id$="__hero"] .banner__media {
-  background-image: url('bb-hero.jpg');
+  background-image: url('bb-hero-v2.jpg');
   background-size: cover;
   background-position: center 40%;
 }

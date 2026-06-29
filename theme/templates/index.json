@@ -60,6 +60,16 @@
         "padding_bottom": 32
       }
     },
+    "shop_cta": {
+      "type": "barebloom-cta",
+      "settings": {
+        "button_label": "shop now",
+        "button_link": "/collections/all",
+        "scheme": "cream",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
     "product_spotlight": {
       "type": "barebloom-feature",
       "settings": {
@@ -112,6 +122,7 @@
   "order": [
     "hero",
     "valueprops",
+    "shop_cta",
     "product_spotlight",
     "feature_beauty",
     "feature_wellness"

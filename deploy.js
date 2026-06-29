@@ -20,20 +20,13 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'sections/goop-mega-nav.liquid',     // nav trimmed to "shop" + hair panel
-  'templates/index.json',              // feature panels zigzag (right/left/right)
-  'sections/header-group.json',        // announcement bar removed
-  'sections/barebloom-feature.liquid', // premium restyle (floating frame, scrim, text-link CTA)
-  'sections/goop-value-props.liquid',  // bigger text + green hairlines
-  'assets/goop-custom.css',            // removed cart icon size hack
-  'assets/icon-cart.svg',              // matched 18x19 bag icon
-  'assets/icon-cart-empty.svg',        // matched 18x19 bag icon
+  'sections/barebloom-cta.liquid',     // new compact centered shop CTA band
+  'templates/index.json',              // CTA placed between value-props and product spotlight
+  'sections/header-group.json',        // nav bar (goop-mega-nav) unwired from the header
 ];
 
 // Assets removed -> DELETE from the live theme too.
-const DELETE_KEYS = [
-  'assets/barebloom-mega-nav.js',      // toggle JS no longer used (was deployed earlier)
-];
+const DELETE_KEYS = [];
 
 const base = `https://${STORE}/admin/api/${API}/themes/${THEME}/assets.json`;
 const headers = { 'X-Shopify-Access-Token': TOKEN, 'Content-Type': 'application/json' };

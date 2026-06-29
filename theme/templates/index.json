@@ -60,16 +60,6 @@
         "padding_bottom": 32
       }
     },
-    "shop_cta": {
-      "type": "barebloom-cta",
-      "settings": {
-        "button_label": "shop now",
-        "button_link": "/collections/all",
-        "scheme": "cream",
-        "padding_top": 56,
-        "padding_bottom": 56
-      }
-    },
     "product_spotlight": {
       "type": "barebloom-feature",
       "settings": {
@@ -81,9 +71,10 @@
         "eyebrow": "the moisture shampoo · $32",
         "heading": "milk protein + aloe.",
         "text": "A professional, sulfate-free formula that gently cleanses while helping protect color — for hair left soft, smooth, and healthy-looking. 300 ml / 10.1 fl. oz.",
+        "specs": "milk protein · aloe · sulfate-free",
         "button_label": "add to bag",
         "button_link": "/collections/all",
-        "min_height": 620
+        "min_height": 540
       }
     },
     "feature_beauty": {
@@ -97,6 +88,7 @@
         "eyebrow": "the wash ritual",
         "heading": "moisture, morning to night.",
         "text": "Creamy, sulfate-free, and color-safe — the everyday wash your hair will drink up.",
+        "specs": "creamy · color-safe · gentle",
         "button_label": "shop now",
         "button_link": "/collections/all",
         "min_height": 660
@@ -113,6 +105,7 @@
         "eyebrow": "summer '26",
         "heading": "made for sun & salt.",
         "text": "Our milk protein + aloe formula keeps hair cool, soft, and shining all season long.",
+        "specs": "cooling · weightless · color-safe",
         "button_label": "shop now",
         "button_link": "/collections/all",
         "min_height": 680
@@ -122,7 +115,6 @@
   "order": [
     "hero",
     "valueprops",
-    "shop_cta",
     "product_spotlight",
     "feature_beauty",
     "feature_wellness"

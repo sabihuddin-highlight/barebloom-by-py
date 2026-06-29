@@ -635,9 +635,10 @@ fieldset.product-form__input legend {
 .banner .button {
   background: #ffffff !important;
   color: var(--goop-ink) !important;
-  border: none !important;
+  border: 1px solid transparent !important;
   min-width: 15rem;
   letter-spacing: 0.06em;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 /* Any white secondary button keeps dark text (prevents white-on-white elsewhere) */
 .button:not(.button--primary) { color: var(--goop-ink); }
@@ -780,10 +781,11 @@ main .shopify-section--main-404 .title,
 /* Value-prop titles -> green */
 .goop-vp__title { color: var(--bb-green) !important; }
 
-/* Secondary / hero buttons hover -> green fill */
-.button:not(.button--primary):hover,
+/* Secondary buttons hover -> green fill */
+.button:not(.button--primary):hover { background: var(--bb-green) !important; color: #fff !important; border-color: var(--bb-green) !important; }
+/* Hero CTA: fade to a transparent ghost (white outline + text) on hover instead of the green fill */
 .template-index [id$="__hero"] .button:hover,
-.banner .button:hover { background: var(--bb-green) !important; color: #fff !important; border-color: var(--bb-green) !important; }
+.banner .button:hover { background: transparent !important; color: #ffffff !important; border-color: rgba(255,255,255,0.9) !important; }
 
 /* Editorial "view all" links + section links -> green */
 .gpg-link,

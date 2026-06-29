@@ -20,10 +20,9 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'templates/product.json',            // PDP: removed empty "you may also like" for single-product
-  'templates/index.json',              // homepage CTAs now point to the product PDP
-  'sections/footer-group.json',        // footer "moisture shampoo" link -> the product
-  'assets/goop-custom.css',            // fix: mobile wordmark wrapping to two lines
+  'snippets/meta-tags.liquid',         // default OG share image for pages without one
+  'layout/theme.liquid',               // default brand favicon
+  'assets/bb-favicon.png',             // olive "B" favicon (binary)
 ];
 
 // Assets removed -> DELETE from the live theme too.

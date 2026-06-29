@@ -4,6 +4,7 @@
  *   SHPAT=shpat_xxx node deploy.js            # deploy (PUT changed + DELETE pruned)
  *   SHPAT=shpat_xxx node deploy.js --dry-run  # print the plan, change nothing
  *
+ * Edit PUT_FILES / DELETE_KEYS to match the current change set before running.
  * The token is read from the SHPAT env var and never written to disk.
  * Deploy is reliable via the Admin API (the Shopify CLI silently fails to
  * overwrite JSON templates here — see HANDOFF.md).
@@ -17,32 +18,22 @@ const THEME = 150877503649;
 const API = '2024-10';
 const DRY = process.argv.includes('--dry-run');
 
-// Theme files changed/added this session -> PUT (paths are repo-relative under theme/).
+// Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'assets/goop-custom.css',
-  'assets/barebloom-mega-nav.js',
-  'sections/barebloom-feature.liquid',
-  'sections/barebloom-footer.liquid',
-  'sections/footer-group.json',
-  'sections/goop-mega-nav.liquid',
-  'sections/goop-product-grid.liquid',
-  'sections/goop-value-props.liquid',
+  'sections/goop-mega-nav.liquid',     // nav trimmed to "shop" + hair panel
+  'templates/index.json',              // feature panels zigzag (right/left/right)
+  'sections/header-group.json',        // announcement bar removed
+  'sections/barebloom-feature.liquid', // premium restyle (floating frame, scrim, text-link CTA)
+  'sections/goop-value-props.liquid',  // bigger text + green hairlines
+  'assets/goop-custom.css',            // removed cart icon size hack
+  'assets/icon-cart.svg',              // matched 18x19 bag icon
+  'assets/icon-cart-empty.svg',        // matched 18x19 bag icon
 ];
 
-// Orphaned assets pruned from the repo -> DELETE from the live theme too.
+// Assets removed -> DELETE from the live theme too.
 const DELETE_KEYS = [
-  'bb-feature-beauty.jpg', 'bb-feature-fashion.jpg', 'bb-feature-wellness.jpg',
-  'goop-cat-beauty-v2.jpg', 'goop-cat-beauty.jpg', 'goop-cat-gwyn-v2.jpg', 'goop-cat-gwyn.jpg',
-  'goop-cat-olympus1.jpg', 'goop-cat-olympus2.jpg', 'goop-edit-olympus.jpg',
-  'goop-edit-skincare-v2.jpg', 'goop-edit-skincare-v3.jpg', 'goop-edit-skincare.jpg',
-  'goop-edit-style-v2.jpg', 'goop-edit-style-v3.jpg', 'goop-edit-style.jpg',
-  'goop-edit-wellness-v2.jpg', 'goop-edit-wellness-v3.jpg', 'goop-edit-wellness.jpg',
-  'goop-hero-olympus.jpg', 'goop-hero-v2.jpg', 'goop-hero-v3.jpg', 'goop-hero.jpg',
-  'goop-marble.jpg', 'goop-podcast-v2.jpg', 'goop-podcast-v3.jpg', 'goop-podcast.jpg',
-  'p-adaptogen.jpg', 'p-bathsoak.jpg', 'p-blanket.jpg', 'p-candle.jpg', 'p-cream.jpg',
-  'p-diffuser.jpg', 'p-lipbalm.jpg', 'p-mask.jpg', 'p-multivitamin.jpg', 'p-oil.jpg',
-  'p-perfume.jpg', 'p-serum.jpg', 'p-sleep.jpg', 'p-sweater.jpg', 'p-tote.jpg', 'p-trouser.jpg',
-].map((f) => 'assets/' + f);
+  'assets/barebloom-mega-nav.js',      // toggle JS no longer used (was deployed earlier)
+];
 
 const base = `https://${STORE}/admin/api/${API}/themes/${THEME}/assets.json`;
 const headers = { 'X-Shopify-Access-Token': TOKEN, 'Content-Type': 'application/json' };
@@ -72,9 +63,11 @@ async function deleteAsset(key) {
     process.exit(1);
   }
   console.log(`${DRY ? '[DRY RUN] ' : ''}Deploying to theme ${THEME} on ${STORE}\n`);
-  console.log(`Uploading ${PUT_FILES.length} files:`);
+  console.log(`Uploading ${PUT_FILES.length} file(s):`);
   for (const key of PUT_FILES) { await putAsset(key); await sleep(550); }
-  console.log(`\nDeleting ${DELETE_KEYS.length} pruned assets:`);
-  for (const key of DELETE_KEYS) { await deleteAsset(key); await sleep(550); }
+  if (DELETE_KEYS.length) {
+    console.log(`\nDeleting ${DELETE_KEYS.length} asset(s):`);
+    for (const key of DELETE_KEYS) { await deleteAsset(key); await sleep(550); }
+  }
   console.log(`\n${DRY ? 'Dry run complete — nothing changed.' : 'Deploy complete.'}`);
 })().catch((e) => { console.error('\nDEPLOY FAILED:', e.message); process.exit(1); });

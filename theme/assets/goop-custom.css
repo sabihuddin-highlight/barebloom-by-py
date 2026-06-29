@@ -97,14 +97,8 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4,
   width: 1.9rem;
   height: 1.9rem;
 }
-/* Cart SVG uses a 40x40 viewBox with internal padding, so it renders
-   smaller than the 18x19 search/account icons — scale it up to match.
-   Needs !important to beat the .header__icons .header__icon .icon rule above. */
-.header__icons .header__icon--cart .icon,
-.header__icon--cart .svg-wrapper svg {
-  width: 2.9rem !important;
-  height: 2.9rem !important;
-}
+/* Search, account, and cart icons now share an 18x19 viewBox, so the 1.9rem
+   sizing above applies to all three uniformly (no per-icon scaling needed). */
 .header__icon--cart { align-items: center; }
 
 /* ============================================================

@@ -20,9 +20,7 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'sections/barebloom-cta.liquid',     // new compact centered shop CTA band
-  'templates/index.json',              // CTA placed between value-props and product spotlight
-  'sections/header-group.json',        // nav bar (goop-mega-nav) unwired from the header
+  'sections/barebloom-cta.liquid',     // CTA restyled: left-aligned, elegant underlined link (no pill)
 ];
 
 // Assets removed -> DELETE from the live theme too.

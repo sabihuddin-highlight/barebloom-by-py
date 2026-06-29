@@ -1,53 +1,72 @@
-{%- comment -%} BAREBLOOM — compact centered "shop" CTA band {%- endcomment -%}
+{%- comment -%} BAREBLOOM — compact shop CTA band (elegant underlined link) {%- endcomment -%}
 {%- assign s = section.settings -%}
 {%- liquid
   assign bg = '#faf9f7'
   assign label_col = '#737373'
-  assign btn_border = '#4c6325'
-  assign btn_fg = '#4c6325'
-  assign btn_fill = '#4c6325'
-  assign btn_fill_fg = '#ffffff'
+  assign link_col = '#171717'
+  assign line_col = 'rgba(76,99,37,0.5)'
+  assign line_hover = '#171717'
   if s.scheme == 'white'
     assign bg = '#ffffff'
   elsif s.scheme == 'green'
     assign bg = '#4c6325'
     assign label_col = '#e6ebda'
-    assign btn_border = 'rgba(255,255,255,0.72)'
-    assign btn_fg = '#ffffff'
-    assign btn_fill = '#ffffff'
-    assign btn_fill_fg = '#3a4d1c'
+    assign link_col = '#ffffff'
+    assign line_col = 'rgba(255,255,255,0.5)'
+    assign line_hover = '#ffffff'
   endif
+  assign align = s.align | default: 'left'
 -%}
 {%- style -%}
   #bbcta-{{ section.id }} {
     background: {{ bg }};
-    text-align: center;
-    padding: {{ s.padding_top }}px 2rem {{ s.padding_bottom }}px;
+    padding: {{ s.padding_top }}px 0 {{ s.padding_bottom }}px;
+  }
+  #bbcta-{{ section.id }} .bbcta-wrap {
+    max-width: var(--page-width, 1400px);
+    margin: 0 auto;
+    padding-inline: 2rem;
+    text-align: {{ align }};
   }
   #bbcta-{{ section.id }} .bbcta-label {
     font-family: var(--goop-sans, Inter), sans-serif;
     text-transform: lowercase; letter-spacing: 0.26em; font-size: 1.2rem;
-    color: {{ label_col }}; margin: 0 0 1.8rem;
+    color: {{ label_col }}; margin: 0 0 1.5rem;
   }
   #bbcta-{{ section.id }} .bbcta-btn {
     display: inline-flex; align-items: center; gap: .7rem;
+    padding-bottom: .4rem;
     font-family: var(--goop-sans, Inter), sans-serif;
-    text-transform: lowercase; letter-spacing: 0.06em; font-size: 1.4rem;
-    padding: 1.3rem 3.8rem; border-radius: 100px;
-    border: 1px solid {{ btn_border }}; color: {{ btn_fg }}; background: transparent;
-    text-decoration: none;
-    transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+    text-transform: lowercase; letter-spacing: 0.05em; font-size: 1.5rem; line-height: 1.2;
+    color: {{ link_col }}; text-decoration: none;
+    border-bottom: 1px solid {{ line_col }};
+    transition: border-color .35s ease, gap .35s ease;
   }
-  #bbcta-{{ section.id }} .bbcta-btn:hover {
-    background: {{ btn_fill }}; color: {{ btn_fill_fg }}; border-color: {{ btn_fill }}; text-decoration: none;
+  #bbcta-{{ section.id }} .bbcta-btn .bbcta-arrow {
+    width: 1.05em; height: 1.05em; flex: none;
+    transition: transform .35s cubic-bezier(0.16, 0.84, 0.3, 1);
   }
-  #bbcta-{{ section.id }} .bbcta-btn:focus-visible { outline: 2px solid {{ btn_border }}; outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { #bbcta-{{ section.id }} .bbcta-btn { transition: none; } }
+  #bbcta-{{ section.id }} .bbcta-btn:hover { border-bottom-color: {{ line_hover }}; gap: 1rem; }
+  #bbcta-{{ section.id }} .bbcta-btn:hover .bbcta-arrow { transform: translateX(.25em); }
+  #bbcta-{{ section.id }} .bbcta-btn:focus-visible { outline: 2px solid {{ link_col }}; outline-offset: 4px; border-radius: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    #bbcta-{{ section.id }} .bbcta-btn,
+    #bbcta-{{ section.id }} .bbcta-btn .bbcta-arrow { transition: none; }
+    #bbcta-{{ section.id }} .bbcta-btn:hover { gap: .7rem; }
+    #bbcta-{{ section.id }} .bbcta-btn:hover .bbcta-arrow { transform: none; }
+  }
 {%- endstyle -%}
 
 <div id="bbcta-{{ section.id }}">
-  {%- if s.label != blank -%}<p class="bbcta-label">{{ s.label | escape }}</p>{%- endif -%}
-  {%- if s.button_label != blank -%}<a class="bbcta-btn" href="{{ s.button_link | default: '/collections/all' }}">{{ s.button_label | escape }}</a>{%- endif -%}
+  <div class="bbcta-wrap">
+    {%- if s.label != blank -%}<p class="bbcta-label">{{ s.label | escape }}</p>{%- endif -%}
+    {%- if s.button_label != blank -%}
+      <a class="bbcta-btn" href="{{ s.button_link | default: '/collections/all' }}">
+        <span>{{ s.button_label | escape }}</span>
+        <svg class="bbcta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="12" x2="20" y2="12"></line><polyline points="14 6 20 12 14 18"></polyline></svg>
+      </a>
+    {%- endif -%}
+  </div>
 </div>
 
 {% schema %}
@@ -56,9 +75,10 @@
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "text", "id": "label", "label": "Label (optional, above button)" },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "shop now" },
-    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "label", "label": "Label (optional, above link)" },
+    { "type": "text", "id": "button_label", "label": "Link label", "default": "shop now" },
+    { "type": "url", "id": "button_link", "label": "Link" },
+    { "type": "select", "id": "align", "label": "Alignment", "options": [ {"value":"left","label":"Left"}, {"value":"center","label":"Center"} ], "default": "left" },
     { "type": "select", "id": "scheme", "label": "Background", "options": [ {"value":"cream","label":"Cream"}, {"value":"white","label":"White"}, {"value":"green","label":"Green"} ], "default": "cream" },
     { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 52 },
     { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 52 }

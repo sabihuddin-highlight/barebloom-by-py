@@ -20,9 +20,9 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'sections/barebloom-feature.liquid', // bigger text + Direction B editorial detail (specs/depth/spine)
-  'templates/index.json',              // shop CTA removed; min_height 540; spec rows populated
-  'assets/goop-custom.css',            // hero "shop now" hover -> transparent ghost (was green)
+  'sections/barebloom-feature.liquid', // green panels: edge vignette for full-bleed cover images
+  'templates/index.json',              // green panels full-bleed (image_frame:false) + spec rows
+  'assets/goop-custom.css',            // transparent header overlaid on the hero (homepage)
 ];
 
 // Assets removed -> DELETE from the live theme too.

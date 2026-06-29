@@ -893,3 +893,42 @@ main .shopify-section--main-404 .title,
 .customer table { font-family: var(--goop-sans); }
 .customer table th { text-transform: lowercase; letter-spacing: 0.04em; }
 
+/* ============================================================
+   HOMEPAGE — transparent header overlaid on the hero (goop-style)
+   At the top the header floats over the hero in white; once Dawn's
+   sticky JS adds .scrolled-past-header it reverts to the solid white
+   header (the dark-on-white rules higher up). Homepage only.
+   ============================================================ */
+.template-index .section-header:not(.scrolled-past-header) {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+}
+.template-index .section-header:not(.scrolled-past-header) .header-wrapper,
+.template-index .section-header:not(.scrolled-past-header) .header {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.template-index .section-header:not(.scrolled-past-header) .header,
+.template-index .section-header:not(.scrolled-past-header) .header a,
+.template-index .section-header:not(.scrolled-past-header) .header__heading-link .h2,
+.template-index .section-header:not(.scrolled-past-header) .header__icon,
+.template-index .section-header:not(.scrolled-past-header) .header__icon .icon,
+.template-index .section-header:not(.scrolled-past-header) .header .icon,
+.template-index .section-header:not(.scrolled-past-header) summary {
+  color: #ffffff !important;
+}
+/* soft top scrim on the hero so the white header stays legible */
+.template-index [id$="__hero"] .banner__media::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 16rem;
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+}
+

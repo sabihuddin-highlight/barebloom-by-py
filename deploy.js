@@ -20,9 +20,9 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'snippets/meta-tags.liquid',         // default OG share image for pages without one
-  'layout/theme.liquid',               // default brand favicon
-  'assets/bb-favicon.png',             // olive "B" favicon (binary)
+  'assets/todes-bold.otf',             // Todes Bold display font (binary)
+  'assets/goop-custom.css',            // @font-face + wordmark -> Todes
+  'assets/bb-favicon.png',             // favicon "B" regenerated in Todes (binary)
 ];
 
 // Assets removed -> DELETE from the live theme too.
@@ -32,7 +32,7 @@ const base = `https://${STORE}/admin/api/${API}/themes/${THEME}/assets.json`;
 const headers = { 'X-Shopify-Access-Token': TOKEN, 'Content-Type': 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const BINARY_RE = /\.(jpe?g|png|webp|gif|ico|woff2?|mp4|mov)$/i; // svg is text
+const BINARY_RE = /\.(jpe?g|png|webp|gif|ico|woff2?|otf|ttf|mp4|mov)$/i; // svg is text
 
 async function putAsset(key) {
   const file = path.join('theme', key);

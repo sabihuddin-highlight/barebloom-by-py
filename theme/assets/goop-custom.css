@@ -1,8 +1,16 @@
 /* ============================================================
    BAREBLOOM custom design system over Dawn
-   Wordmark: Bodoni Moda · Headlines: Cormorant Garamond · UI & body: Inter
+   Wordmark: Todes Bold · Headlines: Cormorant Garamond · UI & body: Inter
    (.goop-* class names / --goop-* vars are legacy internal names, kept for scope)
    ============================================================ */
+
+@font-face {
+  font-family: 'Todes';
+  src: url('todes-bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* Brief typography: Cormorant Garamond (headlines) + Inter (everything else) */
@@ -62,7 +70,7 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4,
 /* Wordmark "BAREBLOOM" — high-contrast Didone, uppercase */
 .header__heading-link .h2,
 .header__heading-logo {
-  font-family: 'Bodoni Moda', Georgia, 'Times New Roman', serif !important;
+  font-family: 'Todes', 'Bodoni Moda', Georgia, serif !important;
   text-transform: uppercase;
   font-weight: 500;
   letter-spacing: 0.12em;

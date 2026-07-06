@@ -20,10 +20,7 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'sections/barebloom-about.liquid',   // new: About / Our Story section
-  'sections/barebloom-reviews.liquid', // new: Customer Reviews section
-  'templates/index.json',              // homepage: + About + Reviews
-  'templates/product.json',            // PDP: + Reviews near the bottom
+  'templates/collection.json',         // collection card links to the product page
 ];
 
 // Assets removed -> DELETE from the live theme too.

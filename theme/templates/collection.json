@@ -11,7 +11,7 @@
     "placeholder-grid": {
       "type": "goop-product-grid",
       "blocks": {
-        "c1": { "type": "product", "settings": { "image": "bb-product.jpg", "vendor": "barebloom by py", "title": "Moisture Shampoo", "price": "$32", "badge": "new" } }
+        "c1": { "type": "product", "settings": { "image": "bb-product.jpg", "vendor": "barebloom by py", "title": "Moisture Shampoo", "price": "$32", "badge": "new", "link": "/products/moisture-shampoo" } }
       },
       "block_order": ["c1"],
       "settings": {

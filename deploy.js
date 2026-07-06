@@ -20,9 +20,10 @@ const DRY = process.argv.includes('--dry-run');
 
 // Theme files changed/added this round -> PUT (paths are repo-relative under theme/).
 const PUT_FILES = [
-  'assets/todes-bold.otf',             // Todes Bold display font (binary)
-  'assets/goop-custom.css',            // @font-face + wordmark -> Todes
-  'assets/bb-favicon.png',             // favicon "B" regenerated in Todes (binary)
+  'sections/barebloom-about.liquid',   // new: About / Our Story section
+  'sections/barebloom-reviews.liquid', // new: Customer Reviews section
+  'templates/index.json',              // homepage: + About + Reviews
+  'templates/product.json',            // PDP: + Reviews near the bottom
 ];
 
 // Assets removed -> DELETE from the live theme too.

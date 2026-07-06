@@ -102,10 +102,31 @@
         "padding_top": 36,
         "padding_bottom": 0
       }
+    },
+    "reviews": {
+      "type": "barebloom-reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "quote": "Amazing product. Got to use it extensively during my travels — frequent beach water, humid conditions, washing during the day — and my hair did not dry out. The texture of my hair has improved over time with persistent use, and styling stays longer!", "author": "verified customer", "rating": 5 } },
+        "r2": { "type": "review", "settings": { "quote": "Had a hair wash and it feels so light and airy. Totally recommended!", "author": "verified customer", "rating": 5 } },
+        "r3": { "type": "review", "settings": { "quote": "It's actually really good! Suits my treated hair, and it's not heavy on the roots either.", "author": "verified customer", "rating": 5 } },
+        "r4": { "type": "review", "settings": { "quote": "After use, my hair felt less frizzy and smooth, smelled good, and my colour looks shinier. 100% recommended — will purchase again.", "author": "verified customer", "rating": 5 } },
+        "r5": { "type": "review", "settings": { "quote": "The hair products smell amazing and have left my hair feeling so much healthier.", "author": "verified customer", "rating": 5 } },
+        "r6": { "type": "review", "settings": { "quote": "One of the best shampoos I have used! My hair feels incredibly soft and clean.", "author": "verified customer", "rating": 5 } },
+        "r7": { "type": "review", "settings": { "quote": "Used BareBloom for the first time today. It smells amazing!", "author": "verified customer", "rating": 5 } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6", "r7"],
+      "settings": {
+        "eyebrow": "kind words",
+        "heading": "loved by you",
+        "scheme": "cream",
+        "padding_top": 88,
+        "padding_bottom": 104
+      }
     }
   },
   "order": [
     "main",
+    "reviews",
     "disclosures"
   ]
 }

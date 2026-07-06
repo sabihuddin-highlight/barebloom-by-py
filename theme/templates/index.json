@@ -112,6 +112,45 @@
         "button_link": "/products/moisture-shampoo",
         "min_height": 680
       }
+    },
+    "about": {
+      "type": "barebloom-about",
+      "blocks": {
+        "c1": { "type": "chapter", "settings": { "heading": "Created by a hair professional", "text": "<p>As a professional hairdresser specialising in colour and cutting, I've spent years understanding how different hair types behave, what damages them, and what truly helps them thrive.</p><p>Every BareBloom product is inspired by real salon experience, not fleeting trends.</p><p>Whether it's our shampoos and conditioners, nourishing Bee Smudge hair mask, restorative hair oils, or carefully selected tools and accessories, each product is chosen with one purpose: helping you build healthier hair from root to tip.</p>" } },
+        "c2": { "type": "chapter", "settings": { "heading": "Our philosophy", "text": "<p>We believe healthy hair doesn't happen through one miracle product. It comes from consistency. From choosing products that respect your hair. From creating rituals that nourish rather than strip. From understanding that every strand deserves care.</p><p>Hair care should feel simple, enjoyable, and something you look forward to, not complicated or overwhelming.</p>" } },
+        "c3": { "type": "chapter", "settings": { "heading": "More than products", "text": "<p>BareBloom is about creating moments of care.</p><p>Whether you're washing away the day, restoring dry ends, treating your scalp, or simply brushing your hair in the morning, these small rituals become acts of self-care.</p><p>Because when your hair feels healthy, you carry yourself differently. You feel lighter. More confident. More like yourself.</p>" } },
+        "c4": { "type": "chapter", "settings": { "heading": "Our promise", "text": "<p>At BareBloom, we're committed to creating products that combine thoughtful ingredients, professional knowledge, and everyday practicality.</p><p>No unnecessary complexity. No empty promises. Just hair care that supports healthier-looking, happier hair, one wash, one treatment, one ritual at a time.</p><p>Welcome to BareBloom.</p>" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": {
+        "eyebrow": "our story",
+        "heading": "At BareBloom, we believe hair is more than just hair.",
+        "lead": "It's confidence before an important meeting. It's the feeling of running your fingers through healthy strands. It's the quiet comfort of caring for yourself after a long day. Hair is deeply personal, and how we care for it influences how we feel every single day.",
+        "intro": "<p>BareBloom was born from years spent behind the salon chair, listening to thousands of hair stories. From damaged hair longing for repair to healthy hair needing gentle maintenance, one thing became clear: beautiful hair begins with thoughtful, consistent care.</p><p>Our mission is simple, to create hair essentials that genuinely support healthy, beautiful hair while making everyday routines feel effortless.</p>",
+        "scheme": "cream",
+        "padding_top": 112,
+        "padding_bottom": 96
+      }
+    },
+    "reviews": {
+      "type": "barebloom-reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "quote": "Amazing product. Got to use it extensively during my travels — frequent beach water, humid conditions, washing during the day — and my hair did not dry out. The texture of my hair has improved over time with persistent use, and styling stays longer!", "author": "verified customer", "rating": 5 } },
+        "r2": { "type": "review", "settings": { "quote": "Had a hair wash and it feels so light and airy. Totally recommended!", "author": "verified customer", "rating": 5 } },
+        "r3": { "type": "review", "settings": { "quote": "It's actually really good! Suits my treated hair, and it's not heavy on the roots either.", "author": "verified customer", "rating": 5 } },
+        "r4": { "type": "review", "settings": { "quote": "After use, my hair felt less frizzy and smooth, smelled good, and my colour looks shinier. 100% recommended — will purchase again.", "author": "verified customer", "rating": 5 } },
+        "r5": { "type": "review", "settings": { "quote": "The hair products smell amazing and have left my hair feeling so much healthier.", "author": "verified customer", "rating": 5 } },
+        "r6": { "type": "review", "settings": { "quote": "One of the best shampoos I have used! My hair feels incredibly soft and clean.", "author": "verified customer", "rating": 5 } },
+        "r7": { "type": "review", "settings": { "quote": "Used BareBloom for the first time today. It smells amazing!", "author": "verified customer", "rating": 5 } }
+      },
+      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6", "r7"],
+      "settings": {
+        "eyebrow": "kind words",
+        "heading": "loved by you",
+        "scheme": "cream",
+        "padding_top": 88,
+        "padding_bottom": 104
+      }
     }
   },
   "order": [
@@ -119,6 +158,8 @@
     "valueprops",
     "product_spotlight",
     "feature_beauty",
-    "feature_wellness"
+    "feature_wellness",
+    "about",
+    "reviews"
   ]
 }

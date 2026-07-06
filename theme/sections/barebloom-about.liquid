@@ -1,0 +1,100 @@
+{%- comment -%} BAREBLOOM — About / Our Story (editorial long-form, readable) {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- liquid
+  assign bg = '#faf9f7'
+  assign ink = '#171717'
+  assign body_col = '#3d3d3d'
+  assign lead_col = '#2a2a2a'
+  assign muted = '#6f6f6f'
+  assign accent = '#5e7a2e'
+  assign rule = 'rgba(23,23,23,0.14)'
+  if s.scheme == 'white'
+    assign bg = '#ffffff'
+  elsif s.scheme == 'green'
+    assign bg = '#4c6325'
+    assign ink = '#ffffff'
+    assign body_col = '#e6ebda'
+    assign lead_col = '#f2f5ea'
+    assign muted = '#c9d2b6'
+    assign accent = '#c7d69a'
+    assign rule = 'rgba(255,255,255,0.28)'
+  endif
+-%}
+{%- style -%}
+  #bbabt-{{ section.id }} { background: {{ bg }}; padding: {{ s.padding_top }}px 2rem {{ s.padding_bottom }}px; }
+  #bbabt-{{ section.id }} .bbabt-wrap { max-width: 72rem; margin: 0 auto; }
+  #bbabt-{{ section.id }} .bbabt-head { text-align: center; margin-bottom: clamp(3.4rem, 5vw, 5.5rem); }
+  #bbabt-{{ section.id }} .bbabt-eyebrow {
+    font-family: 'Inter', sans-serif; text-transform: lowercase; letter-spacing: 0.28em;
+    font-size: 1.2rem; font-weight: 500; color: {{ accent }}; margin: 0 0 1.6rem;
+  }
+  #bbabt-{{ section.id }} .bbabt-title {
+    font-family: var(--goop-display, Georgia), serif; font-style: italic; font-weight: 300;
+    text-transform: lowercase; font-size: clamp(3.2rem, 4.6vw, 5.4rem); line-height: 1.03;
+    letter-spacing: -0.008em; margin: 0; color: {{ ink }};
+  }
+  #bbabt-{{ section.id }} .bbabt-lead {
+    font-family: 'Inter', sans-serif; font-size: clamp(1.75rem, 2.1vw, 2.15rem); line-height: 1.62;
+    color: {{ lead_col }}; max-width: 54rem; margin: 2.4rem auto 0;
+  }
+  #bbabt-{{ section.id }} .bbabt-body {
+    font-family: 'Inter', sans-serif; font-size: 1.6rem; line-height: 1.85; color: {{ body_col }};
+  }
+  #bbabt-{{ section.id }} .bbabt-body p { margin: 0 0 1.5rem; }
+  #bbabt-{{ section.id }} .bbabt-body p:last-child { margin-bottom: 0; }
+  #bbabt-{{ section.id }} .bbabt-intro { max-width: 60rem; margin: 0 auto; }
+  #bbabt-{{ section.id }} .bbabt-chapter { max-width: 60rem; margin: clamp(4rem, 6vw, 6rem) auto 0; }
+  #bbabt-{{ section.id }} .bbabt-chapter .bbabt-rule { display: block; width: 4rem; height: 1px; background: {{ rule }}; margin: 0 0 2rem; }
+  #bbabt-{{ section.id }} .bbabt-chapter h3 {
+    font-family: var(--goop-display, Georgia), serif; font-style: italic; font-weight: 300;
+    text-transform: lowercase; font-size: clamp(2.4rem, 3vw, 3.2rem); line-height: 1.1;
+    color: {{ ink }}; margin: 0 0 1.8rem;
+  }
+{%- endstyle -%}
+
+<section id="bbabt-{{ section.id }}" class="bbabt">
+  <div class="bbabt-wrap">
+    <div class="bbabt-head">
+      {%- if s.eyebrow != blank -%}<p class="bbabt-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="bbabt-title">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.lead != blank -%}<p class="bbabt-lead">{{ s.lead | escape }}</p>{%- endif -%}
+    </div>
+    {%- if s.intro != blank -%}<div class="bbabt-body bbabt-intro">{{ s.intro }}</div>{%- endif -%}
+    {%- for block in section.blocks -%}
+      <div class="bbabt-chapter" {{ block.shopify_attributes }}>
+        <span class="bbabt-rule" aria-hidden="true"></span>
+        {%- if block.settings.heading != blank -%}<h3>{{ block.settings.heading | escape }}</h3>{%- endif -%}
+        {%- if block.settings.text != blank -%}<div class="bbabt-body">{{ block.settings.text }}</div>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BAREBLOOM about",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "our story" },
+    { "type": "textarea", "id": "lead", "label": "Lead (emphasised opening line)" },
+    { "type": "richtext", "id": "intro", "label": "Intro paragraphs" },
+    { "type": "select", "id": "scheme", "label": "Background", "options": [ {"value":"cream","label":"Cream"}, {"value":"white","label":"White"}, {"value":"green","label":"Green"} ], "default": "cream" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding top", "default": 112 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "label": "Padding bottom", "default": 112 }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Chapter",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Subheading" },
+        { "type": "richtext", "id": "text", "label": "Body" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [ { "name": "BAREBLOOM about" } ]
+}
+{% endschema %}

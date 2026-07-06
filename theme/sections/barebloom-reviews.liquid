@@ -1,0 +1,104 @@
+{%- comment -%} BAREBLOOM — customer reviews (masonry cards, star ratings) {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- liquid
+  assign bg = '#faf9f7'
+  assign card_bg = '#ffffff'
+  assign hairline = 'rgba(23,23,23,0.10)'
+  assign quote_col = '#171717'
+  assign meta_col = '#8a8a8a'
+  assign star_col = '#5e7a2e'
+  if s.scheme == 'white'
+    assign bg = '#ffffff'
+    assign card_bg = '#faf9f7'
+  elsif s.scheme == 'green'
+    assign bg = '#4c6325'
+    assign card_bg = 'rgba(255,255,255,0.06)'
+    assign hairline = 'rgba(255,255,255,0.18)'
+    assign quote_col = '#ffffff'
+    assign meta_col = '#c9d2b6'
+    assign star_col = '#c7d69a'
+  endif
+-%}
+{%- style -%}
+  #bbrev-{{ section.id }} { background: {{ bg }}; padding: {{ s.padding_top }}px 2rem {{ s.padding_bottom }}px; }
+  #bbrev-{{ section.id }} .bbrev-wrap { max-width: var(--page-width, 1400px); margin: 0 auto; }
+  #bbrev-{{ section.id }} .bbrev-head { text-align: center; max-width: 60rem; margin: 0 auto clamp(3.4rem, 5vw, 5.2rem); }
+  #bbrev-{{ section.id }} .bbrev-eyebrow {
+    font-family: 'Inter', sans-serif; text-transform: lowercase; letter-spacing: 0.28em;
+    font-size: 1.2rem; font-weight: 500; color: {{ star_col }}; margin: 0 0 1.4rem;
+  }
+  #bbrev-{{ section.id }} .bbrev-title {
+    font-family: var(--goop-display, Georgia), serif; font-style: italic; font-weight: 300;
+    text-transform: lowercase; font-size: clamp(3rem, 4vw, 4.6rem); line-height: 1.04;
+    letter-spacing: -0.005em; margin: 0; color: {{ quote_col }};
+  }
+  #bbrev-{{ section.id }} .bbrev-grid { columns: 3; column-gap: 2.4rem; }
+  #bbrev-{{ section.id }} .bbrev-card {
+    break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid;
+    margin: 0 0 2.4rem; padding: clamp(2.6rem, 3vw, 3.6rem);
+    background: {{ card_bg }}; border: 1px solid {{ hairline }}; border-radius: 5px;
+  }
+  #bbrev-{{ section.id }} .bbrev-stars { display: block; margin: 0 0 1.7rem; color: {{ star_col }}; font-size: 1.5rem; letter-spacing: 0.28em; line-height: 1; }
+  #bbrev-{{ section.id }} .bbrev-stars .off { opacity: 0.28; }
+  #bbrev-{{ section.id }} .bbrev-quote {
+    font-family: var(--goop-display, Georgia), serif; font-style: italic; font-weight: 300;
+    font-size: clamp(1.9rem, 2vw, 2.15rem); line-height: 1.42; margin: 0; color: {{ quote_col }};
+  }
+  #bbrev-{{ section.id }} .bbrev-author {
+    font-family: 'Inter', sans-serif; text-transform: lowercase; letter-spacing: 0.12em;
+    font-size: 1.15rem; color: {{ meta_col }}; margin: 1.9rem 0 0;
+  }
+  @media (max-width: 989px) { #bbrev-{{ section.id }} .bbrev-grid { columns: 2; } }
+  @media (max-width: 649px) { #bbrev-{{ section.id }} .bbrev-grid { columns: 1; } #bbrev-{{ section.id }} .bbrev-card { margin-bottom: 1.8rem; } }
+{%- endstyle -%}
+
+<section id="bbrev-{{ section.id }}" class="bbrev">
+  <div class="bbrev-wrap">
+    {%- if s.eyebrow != blank or s.heading != blank -%}
+      <div class="bbrev-head">
+        {%- if s.eyebrow != blank -%}<p class="bbrev-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="bbrev-title">{{ s.heading | escape }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="bbrev-grid">
+      {%- for block in section.blocks -%}
+        {%- assign rating = block.settings.rating | default: 5 -%}
+        <article class="bbrev-card" {{ block.shopify_attributes }}>
+          <span class="bbrev-stars" aria-label="{{ rating }} out of 5 stars">
+            {%- for i in (1..5) -%}{% if i <= rating %}<span aria-hidden="true">&#9733;</span>{% else %}<span class="off" aria-hidden="true">&#9733;</span>{% endif %}{%- endfor -%}
+          </span>
+          {%- if block.settings.quote != blank -%}<p class="bbrev-quote">{{ block.settings.quote | escape }}</p>{%- endif -%}
+          {%- if block.settings.author != blank -%}<p class="bbrev-author">{{ block.settings.author | escape }}</p>{%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "BAREBLOOM reviews",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "loved by you" },
+    { "type": "select", "id": "scheme", "label": "Background", "options": [ {"value":"cream","label":"Cream"}, {"value":"white","label":"White"}, {"value":"green","label":"Green"} ], "default": "cream" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding top", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Padding bottom", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Review" },
+        { "type": "text", "id": "author", "label": "Attribution", "info": "e.g. verified customer" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Stars", "default": 5 }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [ { "name": "BAREBLOOM reviews" } ]
+}
+{% endschema %}
